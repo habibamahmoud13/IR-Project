@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart University Search Engine</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=1796290742" />
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Smart University Search Engine</h1>
+
+      <form class="search-box" method="GET" action="/">
+        <input
+          type="text"
+          name="q"
+          value="{{ query }}"
+          placeholder="Search lecture topics..."
+          required
+        />
+        <select name="top_k">
+          <option value="5" {% if top_k == 5 %}selected{% endif %}>Top 5</option>
+          <option value="10" {% if top_k == 10 %}selected{% endif %}>Top 10</option>
+        </select>
+        <button type="submit">Search</button>
+      </form>
+    </div>
+
+    {% if query %}
+      <div class="results-count">
+        Results for "{{ query }}" ({{ results|length }})
+      </div>
+
+      {% if results %}
+        {% for item in results %}
+          <div class="card">
+            <div class="card-top">
+              <span class="file-page">#{{ item.rank }} &middot; {{ item.file_name }} | Page {{ item.page_number }}</span>
+              <span class="score-badge">Score: {{ item.score }}</span>
+            </div>
+            <p class="snippet">{{ item.snippet }}...</p>
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="empty">No matching pages found.</div>
+      {% endif %}
+    {% endif %}
+  </div>
+</body>
+</html>

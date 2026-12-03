@@ -1,0 +1,7962 @@
+{
+  "total_documents": 221,
+  "total_terms": 1284,
+  "documents": {
+    "0": {
+      "doc_id": 0,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 1,
+      "original_text": "Regression\nDr. Marwa M. Emam\nFaculty of computers and Information"
+    },
+    "1": {
+      "doc_id": 1,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 2,
+      "original_text": "Agenda\nLinear regression with one variable : model \nrepresentation.\nwhat is linear regression.\nFitting a line through a set of data points \nBuild a linear regression model to predict housing prices in \na real dataset.\nDiscussing examples of linear regression in the real world, \nsuch as medical applications and recommender systems.\nCost function.\nGradient Descent"
+    },
+    "2": {
+      "doc_id": 2,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 3,
+      "original_text": "Regression\nRegression\nin\nmachine\nlearning\nis\na\nsupervised\nlearning\ntechnique used to model the relationship between a dependent\nvariable\n(target)\nand\none\nor\nmore\nindependent\nvariables\n(features or predictors).\nThe goal of regression is to create a predictive model that can\nmake continuous predictions\nor estimates, as opposed to\nclassification, which deals with discrete categories or classes."
+    },
+    "3": {
+      "doc_id": 3,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 4,
+      "original_text": "Regression\nIn a regression problem, you're typically trying to find a function\nthat best fits the data, allowing you to predict a numeric value\nfor the dependent variable given the values of the independent\nvariables.\nThis function is often represented as a linear equation, but in\nmore complex cases, it can be nonlinear as well.\nRegression models are the types of models that predict \nnumerical data. The output of a regression model is a number"
+    },
+    "4": {
+      "doc_id": 4,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 5,
+      "original_text": "A simple example of a regression \nproblem:\nProblem: Predicting House Prices.\nDescription:\nImagine\nyou\nhave\na\ndataset\nthat\ncontains\ninformation about various houses, including features like the\nnumber of bedrooms, square footage, neighborhood, and other\nrelevant factors.\nGoal: is to build a regression model that can predict the selling\nprice of a house based on these features."
+    },
+    "5": {
+      "doc_id": 5,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 6,
+      "original_text": "A simple example of a regression \nproblem:\nIn this example, the dependent variable (target) is the house's selling\nprice, which is a continuous numeric value.\n\nThe independent variables (features) might include the number of\nbedrooms, square footage, location, and other attributes that can\ninfluence the price.\nYou would use regression algorithm, such as linear regression, to create a\npredictive model. This model would learn the relationships between the\nfeatures and the house prices from the training data, and then you can\nuse it to make price predictions for new, unseen houses."
+    },
+    "6": {
+      "doc_id": 6,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 7,
+      "original_text": "Linear Regression\nLinear regression is a powerful and widely used method to estimate \nvalues, such as the price of a house, the value of a certain stock, \nthe life expectancy of an individual, or the amount of time a user \nwill watch a video or spend on a website."
+    },
+    "7": {
+      "doc_id": 7,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 8,
+      "original_text": "Linear regression with one variable\nSimple linear regression involves just two variables: one \nindependent variable (predictor) and one dependent variable \n(target).\nThe goal is to find a linear relationship between the predictor \nand the target. This relationship is expressed as a straight-line \nequation:\nY = b0 + b1*X"
+    },
+    "8": {
+      "doc_id": 8,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 9,
+      "original_text": "Linear regression with one variable\nwhere:\nY is the dependent variable (target).\nX is the independent variable (predictor).\nb0 is the intercept (the point where the line intersects the Y-axis).\nb1 is the slope (the change in Y for a unit change in X).\nThe model's objective is to find the values of b0 and b1 that \nminimize the sum of squared differences between the predicted \nvalues and the actual values."
+    },
+    "9": {
+      "doc_id": 9,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 10,
+      "original_text": "The problem: We need to predict the price \nof a house\nLet’s say that we are real estate agents in charge of selling a new \nhouse. We don’t know the price, and we want to infer it by comparing \nit with other houses. \nWe look at features of the house that could influence the price, such \nas size, number of rooms, location, crime rate, school quality, and \ndistance to commerce. At the end of the day, we want a formula for \nall these features that gives us the price of the house, or at least a \ngood estimate for it."
+    },
+    "10": {
+      "doc_id": 10,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 11,
+      "original_text": "The solution: Building a regression model\nfor housing prices\nLet’s go with as simple an example as possible. We look at only \none of the features—the number of rooms. \nOur house has four rooms, and there are six houses nearby, with \none, two, three, five, six, and seven rooms, respectively. Their \nprices are shown in table 3.1."
+    },
+    "11": {
+      "doc_id": 11,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 12,
+      "original_text": "The solution: Building a regression model\nfor housing prices"
+    },
+    "12": {
+      "doc_id": 12,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 13,
+      "original_text": "What price would you give to house 4, just based on the information on this table? If you \nsaid $300, then we made the same guess. \nYou probably saw a pattern and used it to infer the price of the house. \nWhat you did in your head was linear regression. \nYou may have noticed that each time you add a room, $50 is added to the price of the \nhouse. \nMore specifically, we can think of the price of a house as a combination of two things: \na base price of $100, and an extra charge of $50 for each of the rooms. \nThis can be summarized in a simple formula: \nPrice = 100 + 50(Number of rooms)"
+    },
+    "13": {
+      "doc_id": 13,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 14,
+      "original_text": "What we did here is come up with a model represented by a\nformula that gives us a prediction of the price of the house,\nbased on the feature, which is the number of rooms.\nThe price per room is called the weight of that corresponding\nfeature, and the base price is called the bias of the model."
+    },
+    "14": {
+      "doc_id": 14,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 15,
+      "original_text": "Important Concepts\nfeatures The features of a data point are those properties that we use to make our\nprediction. In this case, the features are the number of rooms in the house, the crime\nrate, the age of the house, the size, and so on. For our case, we’ve decided on one\nfeature: the number of rooms in the house.\nlabels This is the target that we try to predict from the features. In this case, the label\nis the price of the house.\nmodel A machine learning model is a rule, or a formula, which predicts a label from the\nfeatures.\nIn\nthis\ncase,\nthe\nmodel\nis\nthe\nequation\nwe\nfound\nfor\nthe\nprice."
+    },
+    "15": {
+      "doc_id": 15,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 16,
+      "original_text": "Important Concepts\nprediction The prediction is the output of the model. If the model says, “I \nthink the house with four rooms is going to cost $300,” then the prediction is \n300. \nweights In the formula corresponding to the model, each feature is multiplied \nby a corresponding factor. These factors are the weights. In the previous \nformula, the only feature is the number of rooms, and its corresponding weight \nis 50. \nbias As you can see, the formula corresponding to the model has a constant \nthat is not attached to any of the features. This constant is called the bias. In \nthis model, the bias is 100, and it corresponds to the base price of a house."
+    },
+    "16": {
+      "doc_id": 16,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 17,
+      "original_text": "Now the question is, how did we come up with this formula? Or more \nspecifically, how do we get the computer to come up with this weight and \nbias?"
+    },
+    "17": {
+      "doc_id": 17,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 19,
+      "original_text": "How do we find this line?"
+    },
+    "18": {
+      "doc_id": 18,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 20,
+      "original_text": "Model Representation\n125\n0\nSupervised Learning\n“right answers” or “Labeled \ndata”  given\nRegression:\nPredict continuous valued \noutput  (price)\nIndependent variable\ndependen\nt  variable"
+    },
+    "19": {
+      "doc_id": 19,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 21,
+      "original_text": "Model Representation\nTraining set\nLearning algorithm\nthe job of a learning algorithm to\noutput\na\nfunction\nis\nusually\ndenoted\nlowercase h and h\nstands for hypothesis\nh\nx\ny\nthe job of a hypothesis function\nis\ntaking the value of x and it\ntries to\noutput the estimated\nvalue of y. So h is a function that\nmaps from x's to y's"
+    },
+    "20": {
+      "doc_id": 20,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 22,
+      "original_text": "Linear Equations\nY\nθ1= Slop\nChange inY  \n(ΔY)\nChange in X (ΔX)\nθ0=Y-intercept\nX"
+    },
+    "21": {
+      "doc_id": 21,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 23,
+      "original_text": "slope The slope of a line is a measure of how steep it is. It is calculated by\ndividing the rise over the run (i.e., how many units it goes up, divided by how\nmany units it goes to the right). This ratio is constant over the whole line. In a\nmachine learning model, this is the weight of the corresponding feature, and it\ntells us how much we expect the value of the label to go up, when we increase\nthe value of the feature by one unit. If the line is horizontal, then the slope is\nzero, and if the line goes down, the slope is negative.\ny-intercept The y-intercept of a line is the height at which the line crosses the\nvertical (y-) axis. In a machine learning model, it is the bias and tells us what the\nlabel would be in a data point where all the features are precisely zero."
+    },
+    "22": {
+      "doc_id": 22,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 24,
+      "original_text": "linear equation This is the equation of a line. \nIt is given by two parameters: the slope and the y-intercept. \nIf the slope is m and the y-intercept is b, then the equation of \nthe line is y =mx + b, and the line is formed by all the points \n(x,y) that satisfy the equation. \nIn a machine learning model, x is the value of the feature and y \nis the prediction for the label. \nThe weight and bias of the model are m and b, respectively."
+    },
+    "23": {
+      "doc_id": 23,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 25,
+      "original_text": "Types of RegressionModels\nPositive Linear Relationship\nNegative Linear Relationship\nRelationship NOT Linear\nNo Relationship"
+    },
+    "24": {
+      "doc_id": 24,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 26,
+      "original_text": "Cost function \nThe cost function, (the error rate), to make more iterations ..\nTo compute the error rate we use the MSE function (mean square \nerror).\nHow to choose θi’s\n?"
+    },
+    "25": {
+      "doc_id": 25,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 27,
+      "original_text": "How to select the best values of bias \nand weights????\nDon’t choose it randomly and manually.\nWe use the Gradient Descant method."
+    },
+    "26": {
+      "doc_id": 26,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 28,
+      "original_text": "6\n0\n4\n0\n2\n0\n0\n0\n2\n0\n4\n0\nX  \n60\nY\nScatterplot\n• 1.\nPlot of All (Xi, Yi) Pairs\n• 2.\nSuggests How Well Model Will\nFit"
+    },
+    "27": {
+      "doc_id": 27,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 29,
+      "original_text": "11\nThinkingChallenge\nHow would you draw a line through the points?  \nHow do you determine which line ‘fits best’?\n6\n0\n4\n0\n2\n0\n0\n0\n2\n0\n4\n0\nX  \n60\nY"
+    },
+    "28": {
+      "doc_id": 28,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 30,
+      "original_text": "ThinkingChallenge\nHow would you draw a line through the points?  \nHow do you determine which line ‘fits best’?\n6\n0\n4\n0\n2\n0\n0\n0\n2\n0\n4\n0\nX  \n60\nY\nIntercept\nunchanged"
+    },
+    "29": {
+      "doc_id": 29,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 31,
+      "original_text": "ThinkingChallenge\nHow would you draw a line through the points?  \nHow do you determine which line ‘fits best’?\n6\n0\n4\n0\n2\n0\n0\n0\n2\n0\n4\n0\n6\n0\nX\nY\nSlope\nunchanged\nIntercept\nchanged"
+    },
+    "30": {
+      "doc_id": 30,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 32,
+      "original_text": "ThinkingChallenge\nHow would you draw a line through the points?  \nHow do you determine which line ‘fits best’?\n6\n0\n4\n0\n2\n0\n0\n0\n2\n0\n4\n0\nX  \n60\nY\nSlope\nchanged\nIntercept\nchanged"
+    },
+    "31": {
+      "doc_id": 31,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 33,
+      "original_text": "LeastSquares\n• ‘Best Fit’ Means Difference Between  Actual Y \nValues and Predicted Y Values is a  Minimum. \n• So square errors!\n\n\nm\nm\ni\ni\ni1\n\ni1\n2\nˆ2\ni\nY h(x )"
+    },
+    "32": {
+      "doc_id": 32,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 34,
+      "original_text": "17\nLeast Squares Graphically\n2\nY\nX\n1\n3\n4\n^\n^\n^\n^\nY2 0 1X 2ˆ2\ni\n1\ni\n0\nhθ(x ) θ θ X\nLS minimizes\n\n\n\n\n\nn\n2\n2\n1\n2\n3\n2\n2\n4\n2\n\n\n\n\n\ni1"
+    },
+    "33": {
+      "doc_id": 33,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 35,
+      "original_text": "Least Squared errors Linear\nRegression"
+    },
+    "34": {
+      "doc_id": 34,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 36,
+      "original_text": "Minimiz\ne\n,\npredictions on\nthe\ntraining set\nthe actual\nvalues\nMinimiz\ne"
+    },
+    "35": {
+      "doc_id": 35,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 37,
+      "original_text": "Cost functionvisualization\nConsider a simple case of hypothesis by setting θ0=0, then h becomes : hθ(x)=θ1x\nEach value of θ1 corresponds to a different hypothesis as it is the slope of the line\nwhich corresponds to different lines passing through the origin as shown in plots below as y-intercept\ni.e. θ0 is nulled out.\nSimple Hypothesis\nAt θ1=2,\nAt θ1=1,\nAt θ1=0.5,\nJ(0.5)"
+    },
+    "36": {
+      "doc_id": 36,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 38,
+      "original_text": "Cost functionvisualization\nSimple Hypothesis\n.5)\nAt θ1=2,\nAt θ1=1,\nAt θ1=0.5,\nJ(0\nOn plotting points like this further, one gets  \nthe following graph for the cost function which  \nis dependent on parameter θ1.\nplot each value of θ1 corresponds to a\ndifferent hypothesizes"
+    },
+    "37": {
+      "doc_id": 37,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 39,
+      "original_text": "Cost functionvisualization\nWhat is the optimal value of θ1 that minimizes \nJ(θ1) ?\nIt is clear that best value for θ1 =1 as J(θ1 ) = 0,  \nwhich is the minimum.\nHow to find the best value for θ1 ?\nPlotting ?? Not practical specially in high  \ndimensions?\nThe solution :\n1. Analytical solution: not applicable for large  \ndatasets\n2. Numerical solution: ex: Gradient descent\n."
+    },
+    "38": {
+      "doc_id": 38,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 41,
+      "original_text": "Gradient Descent"
+    },
+    "39": {
+      "doc_id": 39,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 42,
+      "original_text": "Iterative solution not only in linear regression. It's  \nactually used all over the place in machine learning.\nObjective: minimize any function ( Cost Function J)"
+    },
+    "40": {
+      "doc_id": 40,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 44,
+      "original_text": "\n\nJ(\n)\nImagine that this is a landscape of grassy park, and you want \nto go to  the lowest point in the park as rapidly as\npossible\nRed: means\nhigh  blue: \nmeans low\nStarting point\nlocal\nminimum"
+    },
+    "41": {
+      "doc_id": 41,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 45,
+      "original_text": "\nJ(\n)\nRed: means\nhigh  blue: \nmeans low\n\nWith different starting\npoint\nNew Starting\npoint\nNew local\nminimum"
+    },
+    "42": {
+      "doc_id": 42,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 46,
+      "original_text": "Gradient descentAlgorithm"
+    },
+    "43": {
+      "doc_id": 43,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 47,
+      "original_text": "J(θ1\n)\nθ1\n1\n1\n1\n1\nj()\nd\nd\nθ1= θ1-(+ve)\n- slop\nθ1= θ1-(-ve)\nJ(θ1\n)\nθ1\n+ slop"
+    },
+    "44": {
+      "doc_id": 44,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 50,
+      "original_text": "m\ni\ni\nj\nj\n\nY\ni1\n2\n0\n1\n1\nh(x )\nd2m\nj(,)d\nd  \nd\n\nm\ni\ni\nj\nj\ni1\n2\n0\n1\n(x ) Y\n0 1\n1\nd2m\nj(,)d\nd  \nd\nxi\nm\ni\ni\ni\ni\n\nY\n\nY\nm\nm\ni1\n0\n1\n1\nm\ni1\n0\n1\n0\n1\nj 1: d\n1\nj 0: d\nh(x )\nh(x )\nj(,)\nd\nj(,)\nd"
+    },
+    "45": {
+      "doc_id": 45,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 53,
+      "original_text": "Example after implement some \niterations using gradient descent"
+    },
+    "46": {
+      "doc_id": 46,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 54,
+      "original_text": "Iteration1"
+    },
+    "47": {
+      "doc_id": 47,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 55,
+      "original_text": "Iteration2"
+    },
+    "48": {
+      "doc_id": 48,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 56,
+      "original_text": "Iteration3"
+    },
+    "49": {
+      "doc_id": 49,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 57,
+      "original_text": "Iteration4"
+    },
+    "50": {
+      "doc_id": 50,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 58,
+      "original_text": "Iteration5"
+    },
+    "51": {
+      "doc_id": 51,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 59,
+      "original_text": "Iteration6"
+    },
+    "52": {
+      "doc_id": 52,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 60,
+      "original_text": "Iteration7"
+    },
+    "53": {
+      "doc_id": 53,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 61,
+      "original_text": "Iteration8"
+    },
+    "54": {
+      "doc_id": 54,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 62,
+      "original_text": "Iteration9"
+    },
+    "55": {
+      "doc_id": 55,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 63,
+      "original_text": "Iteration10"
+    },
+    "56": {
+      "doc_id": 56,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 64,
+      "original_text": "Iteration11"
+    },
+    "57": {
+      "doc_id": 57,
+      "file_name": "Lec3 Linear regression with one variable.pdf",
+      "page_number": 65,
+      "original_text": "Thanks"
+    },
+    "58": {
+      "doc_id": 58,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 1,
+      "original_text": "Machine Learning\nLecture 2"
+    },
+    "59": {
+      "doc_id": 59,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 2,
+      "original_text": "Agenda\n\nRevision\n\nData Preprocessing.\n\nData cleaning\n\nDealing with missing data.\n\nDealing with categorical data.\n\nFeature scaling\n\n▪Rescaling\n\n▪Mean normalization\n\n▪Standardization\n\n▪Scaling to unit length\n\nDimensionality reduction\n\n▪Feature selection\n\n▪Feature extraction\n\nPartitioning a dataset in training and testing sets"
+    },
+    "60": {
+      "doc_id": 60,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 3,
+      "original_text": "Revision\nLearning\nIn machine learning, pattern recognition and learning there is a\nrelationship/nature between the observations (input features) and \nresponse (target), we need to understand this relationship .\n\n❑Learning\n▪The learning process tends to understand and predict new values\nbased on finding a mathematical model and a relationship between\nthe given observations ( i.e. inputs and output).\n\n❑Examples of learning problems:\n❑Predict a wind speed and a solar radiation.\n❑Detection of cancers; Breast, Leukemia and Spinal cancers.\n❑Estimate the amount of glucose in the blood."
+    },
+    "61": {
+      "doc_id": 61,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 4,
+      "original_text": "Data Preprocessing\nIntroduction\nThe quality of the data and the amount of useful information that it\ncontains are key factors that determine how well a machine learning\nalgorithm can learn.\nTherefore, it is absolutely critical that we make sure to examine and \npreprocess a dataset before we feed it to a learning algorithm. \nwe will discuss the essential data preprocessing techniques that will \nhelp us to build good machine learning models."
+    },
+    "62": {
+      "doc_id": 62,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 5,
+      "original_text": "Data Preprocessing technique is used to manipulate and transform the raw \ndataset into a clean and scaled dataset. \nIn other words, whenever the dataset is gathered from different sources it is \ncollected in raw format which is not feasible for the analysis. \nTherefore, certain steps are executed to convert the dataset into a \nsmall clean dataset. \nThe data preprocessing technique is performed before the uses of the \ncollected dataset. \nData Preprocessing\nIntroduction"
+    },
+    "63": {
+      "doc_id": 63,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 6,
+      "original_text": "Data Cleaning\nFeature Scaling\nDimensionality Reduction \nData Preprocessing\nIntroduction"
+    },
+    "64": {
+      "doc_id": 64,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 7,
+      "original_text": "Data Preprocessing\nWhy we need to the data preprocessing \nprocess?\nThe main objectives of data preprocessing are to manipulate and \ntransform raw data into cleaned and scaled format. \nIn addition it is important to compress the data onto a smaller \ndimensional subspace while retaining most of the relevant \ninformation."
+    },
+    "65": {
+      "doc_id": 65,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 8,
+      "original_text": "Data Preprocessing\nTypes of data preprocessing"
+    },
+    "66": {
+      "doc_id": 66,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 9,
+      "original_text": "Data Preprocessing\nData cleaning: missing data\nIn real-world applications are familiar that the collected data samples contain one \nor more missing values for various reasons. \nThese reasons include: \nThere could have been an error in the data collection process \ncertain measurements are not applicable and \nparticular fields could have been simply left blank in a survey, for\ninstance. \nWe typically see missing values as the blank spaces in our data\ntable or as placeholder strings such as NaN (Not A Number)."
+    },
+    "67": {
+      "doc_id": 67,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 10,
+      "original_text": "Data Preprocessing\nData cleaning: missing data"
+    },
+    "68": {
+      "doc_id": 68,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 11,
+      "original_text": "Data Preprocessing\nData cleaning: missing data"
+    },
+    "69": {
+      "doc_id": 69,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 12,
+      "original_text": "Data Preprocessing\nData cleaning: missing data"
+    },
+    "70": {
+      "doc_id": 70,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 13,
+      "original_text": "Data Preprocessing\nData cleaning: missing data"
+    },
+    "71": {
+      "doc_id": 71,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 14,
+      "original_text": "Data Preprocessing\nData cleaning: categorical data"
+    },
+    "72": {
+      "doc_id": 72,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 15,
+      "original_text": "Data Preprocessing\nData cleaning: categorical data"
+    },
+    "73": {
+      "doc_id": 73,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 16,
+      "original_text": "Data Preprocessing\nData cleaning: categorical data"
+    },
+    "74": {
+      "doc_id": 74,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 17,
+      "original_text": "Data Preprocessing\nData cleaning: categorical data"
+    },
+    "75": {
+      "doc_id": 75,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 18,
+      "original_text": "Data Preprocessing\nData cleaning: categorical data"
+    },
+    "76": {
+      "doc_id": 76,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 19,
+      "original_text": "Data Preprocessing\nData cleaning: categorical data"
+    },
+    "77": {
+      "doc_id": 77,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 20,
+      "original_text": "Data Preprocessing\nData cleaning: categorical data"
+    },
+    "78": {
+      "doc_id": 78,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 21,
+      "original_text": "Data Preprocessing\nFeature scaling"
+    },
+    "79": {
+      "doc_id": 79,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 22,
+      "original_text": "Data Preprocessing\nFeature scaling"
+    },
+    "80": {
+      "doc_id": 80,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 23,
+      "original_text": "Data Preprocessing\nFeature scaling"
+    },
+    "81": {
+      "doc_id": 81,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 24,
+      "original_text": "Data Preprocessing\nFeature scaling"
+    },
+    "82": {
+      "doc_id": 82,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 25,
+      "original_text": "Data Preprocessing\nFeature scaling"
+    },
+    "83": {
+      "doc_id": 83,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 26,
+      "original_text": "Data Preprocessing\nFeature scaling"
+    },
+    "84": {
+      "doc_id": 84,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 27,
+      "original_text": "Data Preprocessing\nFeature scaling"
+    },
+    "85": {
+      "doc_id": 85,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 28,
+      "original_text": "Data Preprocessing\nFeature scaling"
+    },
+    "86": {
+      "doc_id": 86,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 29,
+      "original_text": "Data Preprocessing\nFeature scaling"
+    },
+    "87": {
+      "doc_id": 87,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 30,
+      "original_text": "Data Preprocessing\nFeature scaling: rescaling"
+    },
+    "88": {
+      "doc_id": 88,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 31,
+      "original_text": "Data Preprocessing\nFeature scaling: rescaling"
+    },
+    "89": {
+      "doc_id": 89,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 32,
+      "original_text": "Data Preprocessing\nFeature scaling: mean normalization"
+    },
+    "90": {
+      "doc_id": 90,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 33,
+      "original_text": "Data Preprocessing\nFeature scaling: standardization"
+    },
+    "91": {
+      "doc_id": 91,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 34,
+      "original_text": "Data Preprocessing\nFeature scaling: scaling to unit length"
+    },
+    "92": {
+      "doc_id": 92,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 35,
+      "original_text": "Data Preprocessing\nDimensionality Reduction"
+    },
+    "93": {
+      "doc_id": 93,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 36,
+      "original_text": "Data Preprocessing\nPartitioning a dataset in training and testing \nsets"
+    },
+    "94": {
+      "doc_id": 94,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 37,
+      "original_text": "Data Preprocessing\nPartitioning a dataset in training and testing \nsets"
+    },
+    "95": {
+      "doc_id": 95,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 38,
+      "original_text": "Data Preprocessing\nPartitioning a dataset in training and testing \nsets"
+    },
+    "96": {
+      "doc_id": 96,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 39,
+      "original_text": "Data Preprocessing\nPartitioning a dataset in training and testing \nsets"
+    },
+    "97": {
+      "doc_id": 97,
+      "file_name": "Machine Learning lec2- Dr Marwa Mamdouh.pdf",
+      "page_number": 40,
+      "original_text": "Data Preprocessing\nPartitioning a dataset in training and testing \nsets"
+    },
+    "98": {
+      "doc_id": 98,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 1,
+      "original_text": "Regression\nDr. Marwa M. Emam\nFaculty of computers and Information"
+    },
+    "99": {
+      "doc_id": 99,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 2,
+      "original_text": "Quiz : Question1"
+    },
+    "100": {
+      "doc_id": 100,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 3,
+      "original_text": "Quiz : Question 2"
+    },
+    "101": {
+      "doc_id": 101,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 4,
+      "original_text": "Solutions (Q1)\nA recommendation system on a social network that recommends\npotential friends to a user:\nThis is an example of unsupervised learning. The system doesn't have\nlabeled data (e.g., \"This is a good friend suggestion). It uses clustering or\ncollaborative filtering techniques to group users with similar interests or\nbehavior patterns and suggests potential friends based on those patterns.\nIt doesn't rely on explicit feedback or a target variable, making it\nunsupervised.\nA system in a news site that divides the news into topics:\nThis is an example of unsupervised learning. The system likely uses\ntechniques like topic modeling or clustering to automatically group news\narticles into topics without having prior labels for each topic. It doesn't\nrequire labeled data or a target variable for classification."
+    },
+    "102": {
+      "doc_id": 102,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 5,
+      "original_text": "Solutions (Q1) …\nThe Google autocomplete feature for sentences:\nThis is an example of unsupervised learning. The autocomplete\nfeature doesn't rely on labeled data but uses algorithms that analyze\npatterns in a large corpus of text data to predict the next word or\nphrase in a sentence. It doesn't require explicit supervision or a target\nvariable.\nA recommendation system on an online retailer that recommends\nto users what to buy based on their past purchasing history:\nThis is an example of supervised learning. The system uses a user's\npast purchasing history as labeled data to make recommendations. Each\nuser's purchase history provides labeled examples of items they bought,\nand the goal is to predict what other items they might be interested in\nbased on those past purchases. This is a supervised learning task\nbecause it uses labeled data for training and prediction."
+    },
+    "103": {
+      "doc_id": 103,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 6,
+      "original_text": "Solutions (Q1)… \nA system in a credit card company that captures fraudulent \ntransactions:\nThis is an example of supervised learning. The system uses\nhistorical data that includes labeled examples of fraudulent and\nnon-fraudulent transactions to train a model. The model learns\nfrom these labeled examples to identify potentially fraudulent\ntransactions in real-time. It's supervised because it uses labeled\ndata to make predictions."
+    },
+    "104": {
+      "doc_id": 104,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 7,
+      "original_text": "Solutions (Q2)\nAn online store predicting how much money a user will spend on\ntheir site:\nIn this scenario, you would use regression. The goal is to predict a\ncontinuous value, which is the amount of money a user will spend.\nA voice assistant decoding voice and turning it into text:\nThis\nis\ntypically\na\nsequence-to-sequence\nproblem\nand\ndoesn't\ndirectly fit into either regression or classification. It involves taking\nan audio signal (sequence) and producing text (sequence) as the\noutput.\nWhile\nregression\nis\nnot\nwell-suited\nfor\nthis\ntask,\nclassification is not directly applicable either. Instead, you would\nuse\ntechniques\nlike\nspeech\nrecognition\nor\nnatural\nlanguage\nprocessing (NLP), which involve complex models such as recurrent\nneural networks (RNNs) or transformers to handle sequence data."
+    },
+    "105": {
+      "doc_id": 105,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 8,
+      "original_text": "Solutions (Q2)…\nSelling or buying stock from a particular company:\nThis is typically a classification problem. The goal is to make a\nbinary decision: whether to buy (positive class) or not to buy\n(negative class) the stock of a particular company. Classification\nalgorithms can be used to make this binary decision based on\nvarious features and indicators, such as historical stock price data,\ntrading volume, and news sentiment.\nYouTube recommending a video to a user:\nThis is a classification problem. The recommendation system needs\nto classify which videos a user is likely to watch (positive class) and\nwhich ones they are unlikely to watch (negative class)."
+    },
+    "106": {
+      "doc_id": 106,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 9,
+      "original_text": "Multiple linear regression\nMultiple linear regression is an extension of simple linear\nregression that allows you to model the relationship between a\ndependent variable and two or more independent variables.\nIt assumes that the relationship between the dependent variable\nand the independent variables is linear.\nHere's a detailed explanation of multiple linear regression:"
+    },
+    "107": {
+      "doc_id": 107,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 10,
+      "original_text": "Multiple linear regression \nrepresentation: \n1. Variables:\nDependent Variable (Y): This is the variable you want to\npredict. It's also called the target variable. In multiple linear\nregression, Y is a continuous numeric variable.\nIndependent Variables (X1, X2, ..., Xn): These are the\nvariables that you believe influence the dependent variable.\nYou can have multiple independent variables, denoted as X1,\nX2, ..., Xn."
+    },
+    "108": {
+      "doc_id": 108,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 11,
+      "original_text": "Multiple linear regression representation: \n2. Model:\nThe multiple linear regression model can be expressed as follows:\nY = β0 + β1*X1 + β2*X2 + ... + βn*Xn + ε\nβ0 is the intercept, representing the value of Y when all independent variables are\nzero.\nβ1, β2, ..., βn are the coefficients, representing the change in Y for a one-unit\nchange in the corresponding independent variable, assuming all other variables\nremain constant.\nε represents the error term, which accounts for the variability in Y that cannot be\nexplained by the model."
+    },
+    "109": {
+      "doc_id": 109,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 12,
+      "original_text": "Multiple LR Vs. Simple LR\nSimple Linear regression:\n 𝑦(𝑖) = Ɵ0 + Ɵ1𝑥(𝑖)\nMultiple linear regression:\n𝒚(𝒊) = Ɵ𝟎+ Ɵ𝟏𝒙𝟏\n(𝒊) + Ɵ𝟐𝒙𝟐\n(𝒊) + ⋯+ Ɵ𝒏𝒙𝒏\n(𝒊)"
+    },
+    "110": {
+      "doc_id": 110,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 13,
+      "original_text": "Example"
+    },
+    "111": {
+      "doc_id": 111,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 14,
+      "original_text": "The Problem Formulation\nMultiple LR:\nsize\nBase Price\nno. of floor\nno. of bedroom\nage of house\nh800.1x13x20.01x32x4"
+    },
+    "112": {
+      "doc_id": 112,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 15,
+      "original_text": "Gradient descent for multiple variables\nGradient descent is an optimization algorithm used to find the\nminimum of a function, typically a cost or loss function, by\niteratively adjusting the model's parameters in the direction of\nthe steepest descent (negative gradient).\nIt's\na\nfundamental\ntechnique\nfor\ntraining\nmachine\nlearning\nmodels, including multiple linear regression.\nHere's a step-by-step explanation of how gradient descent can be\nused to solve multiple linear regression:"
+    },
+    "113": {
+      "doc_id": 113,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 16,
+      "original_text": "Step 1: Define the Cost Function:\nIn the context of multiple linear regression, you usually use the mean squared\nerror (MSE) as the cost function. The MSE quantifies the difference between the\npredicted values and the actual values. It is defined as:\nMSE = (1/m) * Σ(yi - ŷi)^2\nStep 2: Initialize Model Parameters:\nInitialize the coefficients (Ɵ0, Ɵ1, Ɵ2, ..., Ɵn) with some arbitrary values or set them\nto zero.\nStep 3: Update Parameters with Gradient Descent:\nIteratively update the coefficients to minimize the cost function. The updates are\nperformed by computing the gradient of the cost function with respect to each\nparameter and taking steps in the opposite direction of the gradient."
+    },
+    "114": {
+      "doc_id": 114,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 17,
+      "original_text": "For the j-th coefficient (Ɵj), the update rule is as follows:\nƟj = Ɵj - α * (∂MSE/∂Ɵj) = Ɵj - α * ∂/ ∂Ɵj J(Ɵ0, Ɵ1)\nWhere:\nα is the learning rate, a hyperparameter that determines the step size in each iteration.\n∂MSE/∂Ɵj is the partial derivative of the MSE with respect to Ɵj. This represents how much \nthe cost function changes as Ɵj changes.\nStep 4: Repeat Step 3:\nRepeat the parameter update process for a specified number of iterations or until the \nchange in the cost function is below a predefined threshold.\nStep 5: Use the Trained Model:\nOnce the gradient descent algorithm converges (or after a specified number of iterations), \nyou have the optimized coefficients. You can now use the trained model with these \ncoefficients to make predictions on new data."
+    },
+    "115": {
+      "doc_id": 115,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 19,
+      "original_text": "X 0 =1"
+    },
+    "116": {
+      "doc_id": 116,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 21,
+      "original_text": "m\ni\ni\nj\nj\n\nY\ni1\n2\n0\n1\n1\nh(x )\nd2m\nj(,)d\nd  \nd\n\nm\ni\ni\nj\nj\ni1\n2\n0\n1\n(x ) Y\n0 1\n1\nd2m\nj(,)d\nd  \nd\nxi\nm\ni\ni\ni\ni\n\nY\n\nY\nm\nm\ni1\n0\n1\n1\nm\ni1\n0\n1\n0\n1\nj 1: d\n1\nj 0: d\nh(x )\nh(x )\nj(,)\nd\nj(,)\nd"
+    },
+    "117": {
+      "doc_id": 117,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 24,
+      "original_text": "Learning Rate:\nThe learning rate is a hyperparameter used in various optimization\nalgorithms, including gradient descent, to determine the step size at\neach iteration when updating the model's parameters.\nIt controls the rate at which the model learns and how quickly it\nconverges to the optimal solution.\nThe learning rate is a crucial parameter to tune because choosing an\ninappropriate learning rate can lead to slow convergence, divergence,\nor other training issues."
+    },
+    "118": {
+      "doc_id": 118,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 25,
+      "original_text": "Learning Rate:\nChoosing the right learning rate is essential for training machine\nlearning models effectively.\nOne common approach is to perform a grid search over a range of\npredefined learning rates. You can experiment with a logarithmic\nscale, trying values like 0.1, 0.01, 0.001, 0.0001, etc.\nTrain the model with each learning rate and observe the convergence\nand performance on a validation set. You can then select the learning\nrate that yields the best results."
+    },
+    "119": {
+      "doc_id": 119,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 27,
+      "original_text": "θ1\nθ2\nif gradient is working properly\nthen\nJ(Ɵ) should decrease\nafter every\niteration.\nJ(Ɵ1\n)\nJ(Ɵ2\n)\nJ(Ɵ3\n)\nθ3"
+    },
+    "120": {
+      "doc_id": 120,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 29,
+      "original_text": "•The orange plot shows the divergence of the algorithm when the\nlearning rate is really high where in the learning steps overshoot.\n•The green plot shows the case where learning rate is not as large as\nthe previous case but is high enough that the steps keep oscillating\nat a point which is not the minima.\n•The blue plot is the least value of α and converges very slowly as \nthe steps  taken by the algorithm during update steps are  very small.\n•The red plot would be the optimum  curve for the cost drop as it \ndrops steeply  initially and then saturates very close to the optimum\nvalue."
+    },
+    "121": {
+      "doc_id": 121,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 30,
+      "original_text": "Polynomial Regression"
+    },
+    "122": {
+      "doc_id": 122,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 31,
+      "original_text": "Polynomial Regression\nPolynomial regression is a type of regression analysis in which the\nrelationship between the independent variable (or variables) and the\ndependent variable is modeled as an nth-degree polynomial. Unlike\nsimple linear regression, which assumes a linear relationship between\nthe\nvariables,\npolynomial\nregression\ncan\ncapture\nmore\ncomplex,\nnonlinear relationships.\nY = Ɵ0 + Ɵ1*X + Ɵ2 * 𝑿𝟐+ ... + Ɵn * 𝑿𝒏"
+    },
+    "123": {
+      "doc_id": 123,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 32,
+      "original_text": "Polynomial Regression …\n\nThe sign of the coefficient for the highest order regressor\ndetermines the  direction \nof the curvature\nLinear\nQuadratic\nCubic\nY’ = 0 + 1X\nY’ = 0 + 1X + 1X2\nY’ = 0 + 1X + 1X2 \n+1X3\nY’ = 0 + -\n1X\nY’ = 0 + 1X + -\n1X2\nY’ = 0 + 1X + 1X2 +-\n1X3"
+    },
+    "124": {
+      "doc_id": 124,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 33,
+      "original_text": "hθ(xθ=)0θ+1x1θ+2x1 2\nhθ(xθ=)0θ+1x1θ+2x1 2θ +3x1 3\nSize\n1-1000\nsize2\n1-1000 000\nsize3\n1- 1000 000 000\nRange"
+    },
+    "125": {
+      "doc_id": 125,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 34,
+      "original_text": "Example1: Polynomial Regression\nPredicting Ice Cream Sales:\nLet's say you work for an ice cream shop and want to predict daily ice cream sales \nbased on the daily temperature. \nIn a simple linear regression model, you might start with a linear relationship: Sales \n= Ɵ0 + Ɵ1*Temperature\nHowever, you notice that sales seem to increase more rapidly with temperature\nthan a linear model can capture. This is a situation where polynomial regression\ncan be more suitable.\nYou can use a polynomial model to capture the nonlinearity:\nSales = Ɵ0 + Ɵ1*Temperature + Ɵ2*Temperature^2"
+    },
+    "126": {
+      "doc_id": 126,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 35,
+      "original_text": "Example1: Polynomial Regression…. \nIn this case, you're fitting a quadratic (second-degree) polynomial\nto the data, allowing the relationship between temperature and\nsales to be nonlinear.\nChoosing the Degree of the Polynomial:\nThe degree of the polynomial (n) should be chosen carefully. A\nhigher-degree polynomial can fit the data more closely but might\noverfit, leading to poor generalization on new data. Conversely, a\nlower-degree polynomial might underfit and not capture the\nunderlying trends."
+    },
+    "127": {
+      "doc_id": 127,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 36,
+      "original_text": "Example1: Polynomial Regression…. \nYou typically experiment with different polynomial degrees and\nuse techniques like cross-validation to determine which degree\nprovides the best trade-off between fitting the data and\navoiding overfitting."
+    },
+    "128": {
+      "doc_id": 128,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 37,
+      "original_text": "Example 2: Polynomial Regression \nPredicting a Car's Fuel Efficiency:\nSuppose you want to demonstrate polynomial regression with\na\nreal-world\nproblem,\nsuch\nas\npredicting\na\ncar's\nfuel\nefficiency (miles per gallon or MPG) based on its speed. The\nidea is to show how the relationship between speed and fuel\nefficiency might not be linear."
+    },
+    "129": {
+      "doc_id": 129,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 38,
+      "original_text": "Example 2: Polynomial Regression… \nData:\nYou have collected data on various cars, recording their speeds (in miles per \nhour) and their corresponding fuel efficiency (in miles per gallon). The data \npoints look like this:\nSpeed (mph)\nFuel Efficiency (MPG)\n20\n30\n30\n28\n40\n25\n50\n22\n60\n20\n70\n18"
+    },
+    "130": {
+      "doc_id": 130,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 39,
+      "original_text": "Example 2: Polynomial Regression… \nSimple Linear Regression:\nIf you start with a simple linear regression model:\nPlotting the data points would reveal that a straight line doesn't\ncapture the relationship well. It's clear that as speed increases,\nfuel efficiency tends to decrease, but it may not be a linear\ndecrease."
+    },
+    "131": {
+      "doc_id": 131,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 40,
+      "original_text": "Example 2: Polynomial Regression… \nPolynomial Regression:\nTo account for the nonlinear relationship, you can apply polynomial\nregression. Let's consider a cubic (third-degree) polynomial:\nMPG = Ɵ𝟎+ Ɵ𝟏* Speed + Ɵ𝟐* Speed^2 + Ɵ𝟑* Speed^3\nVisualization:\nWe created a graph to visualize the cubic polynomial regression curve\nalongside the data points. This allowed us to see how well the polynomial\nmodel captured the nonlinear relationship. The curve showed a clear\ndownward trend as speed increased, illustrating that as cars go faster, their\nfuel efficiency tends to decrease."
+    },
+    "132": {
+      "doc_id": 132,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 41,
+      "original_text": "Next Lecture …..\nThe next lecture is about the  logistic regression, I'd like each of you to \ntake the following steps:\n\nReview the basics of linear regression, as we'll be building upon that\nconcept.\n\nUnderstand the Sigmoid Function.\n\nFamiliarize yourself with the concept of classification problems in machine\nlearning, as logistic regression is primarily used for classification tasks.\n\nTry to find real-world examples or use cases where logistic regression is\napplied."
+    },
+    "133": {
+      "doc_id": 133,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 42,
+      "original_text": "Have a nice Day …"
+    },
+    "134": {
+      "doc_id": 134,
+      "file_name": "Machine Learning-Lec4.pdf",
+      "page_number": 43,
+      "original_text": "Thanks"
+    },
+    "135": {
+      "doc_id": 135,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 1,
+      "original_text": "Logistic Regression\nDr. Marwa M. Emam\nFaculty of computers and Information\nMinia University\nDr. Marwa M. Emam\n1"
+    },
+    "136": {
+      "doc_id": 136,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 2,
+      "original_text": "Agenda\nIntroduction to Logistic Regression\nLogistic Regression Basics \nModel Representation\nTraining the Model\nExamples and Applications\nDr. Marwa M. Emam\n2"
+    },
+    "137": {
+      "doc_id": 137,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 3,
+      "original_text": "Overview\nDr. Marwa M. Emam\n3"
+    },
+    "138": {
+      "doc_id": 138,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 4,
+      "original_text": "Classification Problem\nA classification problem is a type of supervised machine learning\nproblem where the goal is to assign data points or instances to one\nof several predefined categories or classes.\nIn a classification problem, the target variable is categorical, and\nthe objective is to learn a model that can accurately predict the\nclass label of new, unseen data points based on their features.\nDr. Marwa M. Emam\n4"
+    },
+    "139": {
+      "doc_id": 139,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 5,
+      "original_text": "Classification Problem…\nHere are some key characteristics of a classification \nproblem:\nCategorical Target Variable:\nIn a classification problem, the target variable, often referred to as\nthe \"class label,\" is a categorical variable. It can represent\ndifferent classes or categories. For example, in a spam email\nclassification problem, the classes might be \"spam\" and \"not spam.\"\nDr. Marwa M. Emam\n5"
+    },
+    "140": {
+      "doc_id": 140,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 6,
+      "original_text": "Classification Problem…\nHere are some key characteristics of a \nclassification problem:\nTraining Data:\nThe model is trained on a dataset where each data point is\nassociated with a known class label. The dataset includes\nfeatures\n(independent\nvariables)\nthat\ndescribe\nthe\ncharacteristics of the data points.\nDr. Marwa M. Emam\n6"
+    },
+    "141": {
+      "doc_id": 141,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 7,
+      "original_text": "Classification Problem…\nHere are some key characteristics of a \nclassification problem:\nModel Building: The goal is to build a predictive model that can\ngeneralize from the training data to make accurate predictions for\nnew, unseen data points.\nThis typically involves choosing an appropriate algorithm, learning\nthe\nrelationships\nbetween\nfeatures\nand\nclass\nlabels,\nand\nestimating model parameters.\nDr. Marwa M. Emam\n7"
+    },
+    "142": {
+      "doc_id": 142,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 8,
+      "original_text": "Classification Problem…\nHere are some key characteristics of a \nclassification problem:\nPrediction: Once the model is trained, it is used to predict the\nclass labels of new data points based on their feature values.\nThe output of the classification model is a class label or a\nprobability distribution over class labels.\nDr. Marwa M. Emam\n8"
+    },
+    "143": {
+      "doc_id": 143,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 9,
+      "original_text": "Classification Problem…\nHere are some key characteristics of a \nclassification problem:\nEvaluation: Classification models are evaluated using\nvarious performance metrics, such as accuracy, precision,\nrecall,\nF1-score,\nand\nthe\narea\nunder\nthe\nreceiver\noperating characteristic curve (ROC-AUC). These metrics\nhelp\nassess\nthe\nmodel's\nability\nto\nmake\ncorrect\nclassifications\nand\nidentify\nany\ntrade-offs\nbetween\ndifferent performance aspects.\nDr. Marwa M. Emam\n9"
+    },
+    "144": {
+      "doc_id": 144,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 10,
+      "original_text": "Classification Problem…\nHere are some key characteristics of a \nclassification problem:\nApplications: Classification problems are common in a wide range of\napplications, including spam detection, sentiment analysis, image\nrecognition, medical diagnosis, fraud detection, and customer churn\nprediction.\nOverall, classification problems are concerned with making informed\ndecisions based on data and assigning data points to the most\nappropriate categories or classes. The choice of the classification\nalgorithm and the quality of the features used in the model are\ncritical factors in the success of a classification task.\nDr. Marwa M. Emam\n10"
+    },
+    "145": {
+      "doc_id": 145,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 11,
+      "original_text": "Machine Learning Models\nDr. Marwa M. Emam\n11"
+    },
+    "146": {
+      "doc_id": 146,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 12,
+      "original_text": "Logistic Regression\nLogistic regression is a statistical and machine learning technique\nused for binary classification.\nIt is a type of regression analysis that is well-suited for predicting\nthe probability of a binary outcome, such as yes/no, true/false,\n1/0, or success/failure.\nDespite its name, logistic regression is a classification method\nrather than a regression method.\nDr. Marwa M. Emam\n12"
+    },
+    "147": {
+      "doc_id": 147,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 13,
+      "original_text": "Logistic Regression …\nThe primary goal of logistic regression is to model the relationship\nbetween a set of independent variables (features) and a binary\ndependent variable (target) in such a way that it can predict the\nprobability of the binary outcome.\nThe outcome is typically coded as 0 (for one class) and 1 (for the other\nclass).\nThe logistic function (also known as the sigmoid function) plays a\ncrucial role in this process, as it transforms a linear combination of\nthe independent variables into probabilities between 0 and 1.\nDr. Marwa M. Emam\n13"
+    },
+    "148": {
+      "doc_id": 148,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 14,
+      "original_text": "Logistic Regression …\nSupervised Learning:\n\nLogistic regression is a supervised learning algorithm, which means\nit requires labeled training data to learn and make predictions.\n\nIn supervised learning, the algorithm is provided with a dataset in\nwhich each data point has an associated class label, indicating the\ncategory to which it belongs. Logistic regression learns from this\nlabeled data and, using the patterns it discerns, can subsequently\nmake predictions for new, unlabeled data points.\nDr. Marwa M. Emam\n14"
+    },
+    "149": {
+      "doc_id": 149,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 15,
+      "original_text": "Logistic Regression Objective\nThe algorithm aims to assign data points into one of these two\nclasses by estimating the probability of belonging to the \"1\" or\n\"positive\" class.\nDr. Marwa M. Emam\n15"
+    },
+    "150": {
+      "doc_id": 150,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 16,
+      "original_text": "Logistic Function / Sigmoid function\nTo estimate these probabilities, logistic regression uses the\nsigmoid function (also known as the logistic function).\nThe sigmoid function maps the linear combination of input\nfeatures to a value between 0 and 1.\nThis mapping ensures that the output represents a valid\nprobability.\nDr. Marwa M. Emam\n16"
+    },
+    "151": {
+      "doc_id": 151,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 17,
+      "original_text": "Logistic Regression Representation\nThe logistic function is represented as:\nP(Y=1) = 1 / (1 + e^-(β0 + β1*X1 + β2*X2 + ... + βn*Xn))\n•\nP(Y=1) is the probability that the dependent variable (Y) equals 1\n(or belongs to the positive class).\n•\nβ0 is the intercept.\n•\nβ1,\nβ2,\n...,\nβn\nare\nthe\ncoefficients\nassociated\nwith\nthe\nindependent variables X1, X2, ..., Xn.\nLogistic regression estimates the coefficients (β values) based\non the training data to make predictions. If the predicted\nprobability is greater than a predefined threshold (often 0.5),\nthe model assigns the data point to the positive class;\notherwise, it assigns it to the negative class.\nDr. Marwa M. Emam\n17"
+    },
+    "152": {
+      "doc_id": 152,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 18,
+      "original_text": "Transforming Linearity into Probability:\nThe sigmoid function's primary purpose is to transform the\nlinear combination of input features into a probability value\nthat falls within the range of 0 to 1.\nProbabilities: The output of the sigmoid function represents the\nprobability that a data point belongs to the \"positive\" class. For\nexample, if the output is 0.8, it suggests an 80% probability of\nthe event Y=1 occurring.\nDr. Marwa M. Emam\n18"
+    },
+    "153": {
+      "doc_id": 153,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 19,
+      "original_text": "Sigmoid Function\nDr. Marwa M. Emam\n19"
+    },
+    "154": {
+      "doc_id": 154,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 20,
+      "original_text": "Classification problem\nTumor: Malignant/ Benign\nDr. Marwa M. Emam\n20"
+    },
+    "155": {
+      "doc_id": 155,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 21,
+      "original_text": "Logistic Regression\nWe have a set of feature vectors X with corresponding binary outputs\nWe want to model p(y|x)\nDr. Marwa M. Emam\n21"
+    },
+    "156": {
+      "doc_id": 156,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 22,
+      "original_text": "Odds Ratio\nThe Odds Ratio (OR) is a crucial concept in logistic regression that quantifies\nthe relationship between a binary outcome and a predictor variable.\n\nIn logistic regression, the odds ratio is used to understand how a one-unit\nchange in a predictor variable affects the odds of an event occurring. It\nhelps assess the strength and direction of the relationship between the\npredictor and the binary outcome.\nThe Odds Ratio is calculated as the ratio of the odds of an event occurring in\none group (exposure group) to the odds of the same event occurring in\nanother group (non-exposure group).\nDr. Marwa M. Emam\n22"
+    },
+    "157": {
+      "doc_id": 157,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 23,
+      "original_text": "Odds Ratio \nTo explain the idea behind logistic regression as a probabilistic model, let's\nfirst introduce the odds ratio: the odds in favor of a particular event.\nNotations:\n•\np : probability of an event occurring\n•\n1 – p : probability of the event not occurring\n•\nThe odds ratio can be written as:\n•\nOdds=\n𝑷\n𝟏−𝑷\n•\nwhere p stands for the probability of the positive event. The\nterm positive event does not necessarily mean good, but refers\nto the event that we want to predict, for example, the\nprobability that a patient has a certain disease; we can think of\nthe positive event as class label y =1.\nDr. Marwa M. Emam\n23"
+    },
+    "158": {
+      "doc_id": 158,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 24,
+      "original_text": "Odds Ratio\nWe can then define the logit function, which is simply the logarithm of\nthe odds ratio (log-odds):\nLogit (P)= 𝐥𝐨𝐠\n𝑷\n(𝟏−𝒑)\n\nThe logit function takes as input values in the range 0 to 1 and\ntransforms them to values over the entire real-number range, which we\ncan use to express a linear relationship between feature values and the\nlog-odds:\nDr. Marwa M. Emam\n24"
+    },
+    "159": {
+      "doc_id": 159,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 25,
+      "original_text": "Hypothesis function\nDr. Marwa M. Emam\n25"
+    },
+    "160": {
+      "doc_id": 160,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 26,
+      "original_text": "Logistic regression: equation (ex. Only one \nsamle)\nDr. Marwa M. Emam\n26"
+    },
+    "161": {
+      "doc_id": 161,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 27,
+      "original_text": "Logistic regression representation (all \nobservations)\nDr. Marwa M. Emam\n27"
+    },
+    "162": {
+      "doc_id": 162,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 28,
+      "original_text": "Dr. Marwa M. Emam\n28"
+    },
+    "163": {
+      "doc_id": 163,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 29,
+      "original_text": "Gradient ascent\nNow we could use an optimization algorithm such as gradient\nascent to maximize this log-likelihood function.\nLinear Regression:\nLogistic Regression:\nDr. Marwa M. Emam\n29"
+    },
+    "164": {
+      "doc_id": 164,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 30,
+      "original_text": "Have a Nice Day …\nDr. Marwa M. Emam\n30"
+    },
+    "165": {
+      "doc_id": 165,
+      "file_name": "Machine Learning-Lec5.pdf",
+      "page_number": 31,
+      "original_text": "Thanks\nDr. Marwa M. Emam\n31"
+    },
+    "166": {
+      "doc_id": 166,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 1,
+      "original_text": "Machine Learning\nDr. Marwa Mamdouh"
+    },
+    "167": {
+      "doc_id": 167,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 2,
+      "original_text": "Introduction \nIn the machine learning, pattern recognition and\nlearning there are a relationship/nature between\nthe observations (input features) and response\n(target) we need to understand this relationship ."
+    },
+    "168": {
+      "doc_id": 168,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 3,
+      "original_text": "Introduction \nMachine learning algorithm\nMachine learning algorithm\n\nMachine learning algorithm is an algorithm that is able to learn\nfrom data. But what do we mean by learning?\nLearning\n\nThe learning process tends to understand and predict a new\nvalues\nbased\non\nfinding\na\nmathematical\nmodel\nand\nrelationship between the given observations ( i.e. inputs and\noutput)."
+    },
+    "169": {
+      "doc_id": 169,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 4,
+      "original_text": "Introduction \nLearning \nDefinition 1.1 (Learning):\n\nA computer program is said to learn from experience E with\nrespect to some class of tasks T and performance measure P, if\nits performance at tasks in T, as measured by P, improves with\nexperience E ."
+    },
+    "170": {
+      "doc_id": 170,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 5,
+      "original_text": "Introduction \nLearning \nDefinition 1.2 (The task T):\n\nMachine learning tasks are usually described in terms of how the machine learning system\nshould process an example.\n\nAn example is a collection of features that have been quantitatively measured from some\nobject or event that we want the machine learning system to process. We typically\nrepresent an example as a vector x ∈𝑹𝒏where each entry 𝑥𝑖of the vector is another feature.\n\nFor example, the features of an image are usually the values of the pixels in the image.\n\nMany kinds of tasks can be solved with machine learning. Some of the most common\nmachine learning tasks include; classification, regression and clustering."
+    },
+    "171": {
+      "doc_id": 171,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 6,
+      "original_text": "Introduction \nLearning \nDefinition 1.3 (The Performance Measure, P):\n\nIn order to evaluate the abilities of a machine learning algorithm, we must design a\nquantitative measure of its performance. Usually this performance measure P is\nspeciﬁc to the task being carried out by the system.\n\nFor tasks T such as classiﬁcation, we often measure the accuracy of the model.\nAccuracy is just the proportion of examples for which the model produces the\ncorrect output. We can also obtain equivalent information by measuring the error\nrate, the proportion of examples for which the model produces an incorrect output."
+    },
+    "172": {
+      "doc_id": 172,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 7,
+      "original_text": "Introduction \nLearning \nDefinition 1.3 (The Performance Measure, P):\n\nWe often refer to the error rate as the expected 0-1 loss. The 0-1 loss on a particular\nexample is 0 if it is correctly classiﬁed and 1 if it is not.\n\nUsually we are interested in how well the machine learning algorithm performs on\ndata that it has not seen before, since this determines how well it will work when\ndeployed in the real world. We therefore evaluate these performance measures using\na test set of data that is separate from the data used for training the machine learning\nsystem."
+    },
+    "173": {
+      "doc_id": 173,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 8,
+      "original_text": "Introduction \nLearning \nDefinition 1.4 (The Experience, E):\nMachine learning algorithms can be broadly categorized as unsupervised or\nsupervised by what kind of experience they are allowed to have during the learning\nprocess.\nMost of the learning algorithms in this course can be understood as being allowed to\nexperience an entire dataset."
+    },
+    "174": {
+      "doc_id": 174,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 9,
+      "original_text": "Introduction \nLearning \nDefinition 1.4 (The Experience, E):\nMost machine learning algorithms simply experience a dataset.\nUnsupervised learning algorithms experience a dataset containing many features,\nthen learn useful properties of the structure of this dataset. In the context of deep\nlearning, we usually want to learn the entire probability distribution that generated a\ndataset, whether explicitly as in density estimation or implicitly for tasks like synthesis\nor denoising. Some other unsupervised learning algorithms perform other roles, like\nclustering, which consists of dividing the dataset into clusters of similar examples."
+    },
+    "175": {
+      "doc_id": 175,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 10,
+      "original_text": "Introduction \nLearning \nDefinition 1.4 (The Experience, E):\n\nSupervised learning algorithms experience a dataset containing features, but each example is\nalso associated with a label or target. A supervised learning algorithm can study the input dataset\nand learn to classify the target (dependent variable) in this dataset into n diﬀerent classes based on\ntheir features (independent variables).\n\nReinforcement learning algorithms do not just experience a ﬁxed dataset. These algorithms\ninteract with an environment, so there is a feedback loop between the learning system and its\nexperiences. Such algorithms are beyond the scope of this course."
+    },
+    "176": {
+      "doc_id": 176,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 11,
+      "original_text": "Introduction \nLearning \nDefinition 1.5 (The Dataset):\n\nA dataset is a collection of many examples, sometimes we will also call examples data points. One\ncommon way of describing a dataset is with a design matrix.\n\nA design matrix is a matrix containing a diﬀerent example in each row. Each column of the matrix\ncorresponds to a diﬀerent feature.\nAir Temp\n(C)\nWind Direction \n(deg)\nGlobal Light Energy\n(W.m2)\nWind speed\n28.9\n121\n3\n2.7\n29\n117\n4\n1.8\n28.7\n115\n3\n2.2\n28.6\n114\n3\n2.7"
+    },
+    "177": {
+      "doc_id": 177,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 12,
+      "original_text": "Introduction \nLearning \nThe Dataset Example:\nFor instance, the wind dataset contains 500 examples with four features for each\nexample. This means we can represent the dataset with a design matrix x ∈ℝ500×4,\nwhere 𝑥𝑖1 is the air temperature of instance (i.e. day) i, 𝑥𝑖2 is the wind direction of\nday i, etc.\nOf course, to describe a dataset as a design matrix, it must be possible to describe each\nexample as a vector, and each of these vectors must be the same size.\n\nThis is not always possible. For example, if you have a collection of photographs with\ndiﬀerent widths and heights, then diﬀerent photographs will contain diﬀerent numbers\nof pixels, so not all of the photographs may be described with the same length of\nvector. This type of data is called heterogeneous data."
+    },
+    "178": {
+      "doc_id": 178,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 13,
+      "original_text": "Introduction \nLearning \nExamples of learning problems:\n\nPredict a wind speed and a solar radiation.\n\nDetection of cancers; Brest,\nLeukemia\nand Spinal\ncancers.\n\nEstimate the amount of glucose in the blood."
+    },
+    "179": {
+      "doc_id": 179,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 14,
+      "original_text": "Introduction\nMachine Learning Real Application \nRenewable Energy \nPrediction  \nHandwritten \nDigit Recognition\nCancer Detection \nEmail Spam Detection"
+    },
+    "180": {
+      "doc_id": 180,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 15,
+      "original_text": "Introduction\nMachine Learning Importance\nMachine Learning Importance:\nMachine learning offers a more efficient\nalternative of humans for capturing the\nknowledge in data to gradually improve\nthe performance of predictive models,\nand make data-driven decisions\nMachine learning plays an ever greater role\nin our everyday life."
+    },
+    "181": {
+      "doc_id": 181,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 16,
+      "original_text": "Introduction\nMachine Learning and Artificial intelligence \nArtificial intelligence\ne.g. knowledge bases \nMachine learning\ne.g. logistic regression\nRepresentation learning\ne.g. shallow autoencoder\nDeep learning\ne.g. multi-layer perceptron"
+    },
+    "182": {
+      "doc_id": 182,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 17,
+      "original_text": "Introduction \nVariables Types\nVariables Types\nQuantitative or \ncontinuous \nQualitative, \ncategorical or discreet\nOrder categorical"
+    },
+    "183": {
+      "doc_id": 183,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 18,
+      "original_text": "Introduction\nVariables Types\nQuantitative or Continuous:\n\nWhere a variables take a numeric value which is given as some measure, this value\nmaybe positive, negative, integer, fraction ..etc.. For instance: 6, 0.4, -5 or\n8.\nQualitative, Categorical, Nominal or Discreet:\n\nWhere a variable value belongs to a specific set of categories. The variable value can\nnot given as measure or matric but given as string . By other word, when the variable\nvalue is a label. For instance: Gender = male or female, Gender ∈[𝑚𝑎𝑙𝑒, 𝑓𝑒𝑚𝑎𝑙𝑒].\nOrdered or Ordinal Categorical:\n\nThis variable type takes the characteristic of the two previous types, that mean the\nvariable value is a category/label and can be sorted. The variable X ∈𝒢, where 𝒢is a\nset of all possible values. For instance: Size = small, medium, large or X-large"
+    },
+    "184": {
+      "doc_id": 184,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 19,
+      "original_text": "Some of the most common machine learning types (paradims) include the following:\nMachine \nLearning \nReinforcement \nLearning \nSupervised\nLearning\nUnsupervised\nLearning\nClustering\nRegression\nClassification\nDimensionality \nReduction\nRobot\nnavigations \nReal-time \ndecisions\nGames\nDiagnostic \nDetections\nRenewable energy   \nprediction\nMarket forecasting \nBig data \nvisualization\nCustomer \nsegmentation"
+    },
+    "185": {
+      "doc_id": 185,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 20,
+      "original_text": "Introduction \nMachine Learning Types\nSupervised (predictive) learning:\n\nBuild a model to predict future data based on a\ntraining set which includes predictors (i.e. features)\n(independent)\nand\nresponse\n(i.e.\noutcome\nor\noutput) (dependent) . It is like that a “teacher”\ngives the classes (supervision). [The core of our\ncourse].\nUnsupervised (descriptive) learning:\n\nWe need to organize, clustering the given data or\nestablish the existence of the predictor. In this type\nof learning, we given a set of data and we don’t\nknow the response is unknowns and the predictor.\nMachine Learning \nTypes\nSupervised\nUnsupervised \nreinforcement"
+    },
+    "186": {
+      "doc_id": 186,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 21,
+      "original_text": "Introduction \nMachine Learning Types \nReinforcement learning (RL):\n\nThis type is somewhat less commonly used.\n\nThis is useful for learning how to act or behave\nwhen given occasional reward or punishment\nsignals.\n\nIn reinforcement learning, the goal is to develop\na system (agent) that improves its performance\nbased on interactions with the environment.\nMachine Learning \nTypes\nSupervised\nUnsupervised \nReinforcement"
+    },
+    "187": {
+      "doc_id": 187,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 22,
+      "original_text": "Introduction \nMachine Learning Types  \nReinforcement learning (RL):\n\nSimple feedback is required for the agent to learn its behavior.\n\nSince the information about the current state of the environment\ntypically also includes a so-called reward signal, we can think of\nreinforcement learning as a field related to supervised learning.\n\nFor instance, consider how a baby learns to walk. Unfortunately, RL is\nbeyond the scope of this course.\nMachine Learning \nTypes\nSupervised\nUnsupervised \nReinforcement"
+    },
+    "188": {
+      "doc_id": 188,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 23,
+      "original_text": "Introduction \nMachine Learning Types  \nReinforcement learning (RL):\n\nIn reinforcement learning, this feedback is not the correct ground\ntruth label or value, but a measure of how well the action was\nmeasured by a reward function.\n\nThrough the interaction with the environment, an agent can then\nuse reinforcement learning to learn a series of actions that maximizes\nthis\nreward\nvia\nan\nexploratory\ntrial-and-error\napproach\nor\ndeliberative planning.\nMachine Learning \nTypes\nSupervised\nUnsupervised \nReinforcement"
+    },
+    "189": {
+      "doc_id": 189,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 24,
+      "original_text": "Introduction \nMachine Learning Types  \nAgent\nAction\nState\nReward\nEnvironment\nReinforcement learning (RL):"
+    },
+    "190": {
+      "doc_id": 190,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 25,
+      "original_text": "Introduction \nMachine Learning Types  \n\nExample(1.1): A popular example of reinforcement learning is a\nchess engine. The agent decides upon a series of moves\ndepending on the state of the board (the environment), and the\nreward can be defined as win or lose at the end of the game."
+    },
+    "191": {
+      "doc_id": 191,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 26,
+      "original_text": "Introduction \nUnsupervised Learning \nUnsupervised problems types\nClustering problems \nDimensionality \nreductions"
+    },
+    "192": {
+      "doc_id": 192,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 27,
+      "original_text": "Introduction \nUnsupervised Problems Types\nClustering problems\nClustering is an exploratory data analysis technique that\nallows us to organize pile of information into meaningful\nsubgroups (clusters) without having any prior knowledge of\ntheir group memberships.\nEach cluster that may arise during the analysis defines a\ngroup of objects that share a certain degree of similarity but\nare more dissimilar to objects in other clusters, which is why\nclustering\nis\nalso\nsometimes\ncalled\n\"unsupervised\nclassification“.\nClustering is a great technique for structuring information\nand deriving meaningful relationships among data,\n𝒙𝟏\n𝒙𝟐"
+    },
+    "193": {
+      "doc_id": 193,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 28,
+      "original_text": "Introduction \nUnsupervised Problems Types\nClustering problems\nFor example, it allows marketers to\ndiscover customer groups based on their\ninterests in order to develop distinct\nmarketing programs."
+    },
+    "194": {
+      "doc_id": 194,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 29,
+      "original_text": "Introduction \nUnsupervised Problems Types\nDimensionality reductions\nOften we are working with data of high dimensionality\n(i.e. each observation comes with a high\nnumber of\nmeasurements) that can present a challenge for limited\nstorage space and the computational performance of\nmachine learning algorithms.\nUnsupervised dimensionality reduction is a commonly\nused approach in feature preprocessing to remove\nnoise from data, which can also degrade the predictive\nperformance of certain algorithms, and compress the\ndata onto a smaller dimensional subspace while\nretaining most of the relevant information."
+    },
+    "195": {
+      "doc_id": 195,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 30,
+      "original_text": "Introduction \nUnsupervised Problems Types\nDimensionality reductions\nDimensionality reduction can also be useful for visualizing data.\nFor example, a high-dimensional feature set can be projected onto one-, two-, or\nthree-dimensional feature spaces in order to visualize it via 3D- or 2D-scatterplotsor\nhistograms."
+    },
+    "196": {
+      "doc_id": 196,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 31,
+      "original_text": "Introduction \nSupervised Learning \nSupervised problems types\nClassifications\nRegression"
+    },
+    "197": {
+      "doc_id": 197,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 32,
+      "original_text": "Introduction \nSupervised Problems Types\nSupervised Problem Types:\n\nThe problem may be classification or regression problem.\n\nThe problem type determine by the response variable (target/ outcome variable).\n\nIf the outcome variable is a quantitative variable, the problem will be\nregression, for instance: wind speed prediction.\n\nIf the outcome variable is a qualitative variable, the problem will be\nclassification, for instance: cancers detection; Brest, Prostate or Leukemia ."
+    },
+    "198": {
+      "doc_id": 198,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 33,
+      "original_text": "Introduction \nSupervised Problems Types\nClassification problems\n\nClassification is a subcategory of supervised learning where\nthe goal is to predict the categorical class labels of new\ninstances based on past observations.\n\nThose class labels are discrete, unordered values that can\nbe understood as the group memberships of the instances.\nClass A\nClass B\n𝒙𝟏\n𝒙𝟐\nLinear data in 2D\n(Discrete Data)"
+    },
+    "199": {
+      "doc_id": 199,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 34,
+      "original_text": "Introduction \nSupervised Problems Types\nRegression problems\n\nIn regression problems, we are given a number of predictor\n(features)\nvariables\nand\na\ncontinuous\nresponse\nvariable\n(outcome), and we try to find a relationship between those\nvariables that allows us to predict an outcome.\n𝒙𝟏\n𝒙𝟐\nLinear data in 2D\n(Continues Data)"
+    },
+    "200": {
+      "doc_id": 200,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 35,
+      "original_text": "Introduction \nSupervised Learning Supervised learning process:\nDataset\nDivide dataset to \ntraining and \ntesting sets\nTest the model\nFinal results \n(e.g. accuracy\nor error)\nModel\nLearning \nalgorithm\nStep: 1\nStep: 2\nPreprocessing\nProcessed \ndataset\nTesting sets\nTraining sets"
+    },
+    "201": {
+      "doc_id": 201,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 36,
+      "original_text": "Introduction \nSupervised Learning \nSupervised learning process:\nStep 1: Training\n\nLearn a model using the training dataset.\nStep 2: Testing\n\nTest the model using unseen data (testing set) to assess the\nmodel performance (e.g. accuracy or error)"
+    },
+    "202": {
+      "doc_id": 202,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 37,
+      "original_text": "Introduction\nSupervised Learning \nExample (1.2): Handwritten Digit Recognition\nFigure (1.3) Examples of handwritten digits from U.S. postal envelopes."
+    },
+    "203": {
+      "doc_id": 203,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 38,
+      "original_text": "Introduction\nSupervised Learning \nExample (1.2): Handwritten Digit Recognition\nThe task is to predict, from the 16 × 16 matrix of pixel intensities, the identity of each\nimage (0, 1, . . . , 9) quickly and accurately. If it is accurate enough, the resulting\nalgorithm would be used as part of an automatic sorting procedure for envelopes. This is\na classiﬁcation .\nIn order to achieve this low error rate, some objects can be assigned to a “don’t know”\ncategory, and sorted instead by hand."
+    },
+    "204": {
+      "doc_id": 204,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 39,
+      "original_text": "Introduction\nA roadmap for building machine learning \nsystems\nRaw \nDataset\nPreprocessing\n\nData cleaning \n\nData scaling \n\nDimensionality \nreduction \n\nDivide dataset \nto training and \ntesting sets \nLearning algorithm\n\nModel selection \n\nCross validation\n\nPerformance \nmetrics \n\nMeta-parameters \noptimization\nEvaluation\nUsed to evaluate the \nfinal prediction \nmodel by using \ntesting sets.\nPrediction \nUsed the final \nprediction model \nto predict a new \ndata by using \nunseen dataset\nProcessed     dataset\nPrediction    model\nFinal     results"
+    },
+    "205": {
+      "doc_id": 205,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 40,
+      "original_text": "Introduction\nLinear separability \nFeatures separation \ntypes\nLinear separable \nfeatures\nNonlinear separable \nfeatures"
+    },
+    "206": {
+      "doc_id": 206,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 41,
+      "original_text": "Introduction\nLinear separability \nLinear\nseparable\nfeatures\nthat\ncan\naccurately\nfit/classify\nby\nany\nlinear\nprediction/classification model. Again, These features are can be perfectly separated by a\nhyperplane.\nLinear data in 2D\n(Discrete Data)\nLinear data in 2D\n(Continues Data)\nHyperplane"
+    },
+    "207": {
+      "doc_id": 207,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 42,
+      "original_text": "Introduction\nLinear separability \nNonlinear separable features that can not accurately fit/classify by any\nlinear prediction/classification model. Again, These features are can not be\nperfectly separated by a hyperplane.\nNon-Linear data in 2D\n(Discrete Data)\nNon-Linear data in 2D\n(Continuous Data)\nNon-Linear data in 2D\n(Discrete Data)\nNon-Linear data in 2D\n(Continuous Data)"
+    },
+    "208": {
+      "doc_id": 208,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 43,
+      "original_text": "Introduction\nGeneralization \nGeneralization means the ability of a machine learning algorithm to perform\nwell on previously unobserved inputs (i.e. unseen inputs—not just those on\nwhich our model was trained)."
+    },
+    "209": {
+      "doc_id": 209,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 44,
+      "original_text": "Introduction\nTraining error vs. generalization error \nTraining error is deﬁned as the expected value of the error on the training set and\nwe reduce this error.\nThe generalization error (test error) is deﬁned as the expected value of the\nerror on a new input. We typically estimate the generalization error of a machine\nlearning model by measuring its performance on a test set of examples that were\ncollected separately from the training set."
+    },
+    "210": {
+      "doc_id": 210,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 45,
+      "original_text": "Introduction\nTraining error vs. generalization error \nThe factors determining how well a machine learning algorithm will perform are its ability to:\n1. Make the training error small.\n2. Make the gap between training and test error small.\nThese two factors correspond to the two central challenges in machine learning: underﬁtting and \noverﬁtting"
+    },
+    "211": {
+      "doc_id": 211,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 46,
+      "original_text": "Introduction\nOvertraining vs. underfitting \nOverfitting occurs when a machine learning algorithm capture the noise of\nthe data (i.e. fits/classify the data too well), that occurs when the gap between\nthe training error and test error is too large.\nUnderﬁtting occurs when the model is not able to obtain a suﬃciently low\nerror value on the training set.\nWe can control whether a model is more likely to overﬁt or underﬁt by\naltering its capacity."
+    },
+    "212": {
+      "doc_id": 212,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 47,
+      "original_text": "Introduction\nOvertraining vs. underfitting \nOverfitting \nFit\n(Good generalization)\nUnderfitting \nFigure (1.4): Illustration of Overfitting vs. underfitting using discrete samples"
+    },
+    "213": {
+      "doc_id": 213,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 48,
+      "original_text": "Introduction\nOvertraining vs. underfitting \nOverfitting \nFit\n(Good generalization)\nUnderfitting \nFigure (1.5): Illustration of Overfitting vs. underfitting using continuous samples"
+    },
+    "214": {
+      "doc_id": 214,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 49,
+      "original_text": "Introduction\nRegularization \nRegularization is any modiﬁcation we make to a learning algorithm that is\nintended to reduce its generalization error but not its training error.”"
+    },
+    "215": {
+      "doc_id": 215,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 50,
+      "original_text": "Introduction\nModel capacity\nModel capacity is its ability to ﬁt a wide variety of functions. Models with\nlow capacity may struggle to ﬁt the training set. Models with high capacity\ncan overﬁt by memorizing properties of the training set that do not serve\nthem well on the test set.\nOne way to control the capacity of a learning algorithm is by choosing its\nhypothesis space."
+    },
+    "216": {
+      "doc_id": 216,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 51,
+      "original_text": "Introduction\nModel capacity and Hypothesis space\nHypothesis space is the set of functions that the learning algorithm is\nallowed to select as being the solution.\nFor example, the linear regression algorithm has the set of all linear\nfunctions of its input as its hypothesis space. We can generalize linear\nregression to include polynomials, rather than just linear functions, in its\nhypothesis space. Doing so increases the model’s capacity."
+    },
+    "217": {
+      "doc_id": 217,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 52,
+      "original_text": "Introduction\nModel capacity and Hypothesis space\nMachine learning algorithms will generally perform best when their\ncapacity is appropriate for the true complexity of the task they need to\nperform and the amount of training data they are provided with.\nModels with insuﬃcient capacity are unable to solve complex tasks.\nModels with high capacity can solve complex tasks, but when their capacity\nis higher than needed to solve the present task they may overﬁt."
+    },
+    "218": {
+      "doc_id": 218,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 53,
+      "original_text": "Introduction\nChanging a model capacity\nThere are many ways of changing a model’s capacity one of these ways occurs by\nchanging the number of input features it has, and simultaneously adding new parameters\nassociated with those features.\nThere are in fact many ways of changing a model’s capacity. Capacity is not determined\nonly by the choice of model.\nRepresentational capacity of the model means the model speciﬁes which family of\nfunctions the learning algorithm can choose from when varying the parameters in order\nto reduce a training objective."
+    },
+    "219": {
+      "doc_id": 219,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 54,
+      "original_text": "Introduction\nChanging a model capacity\nIn many cases, ﬁnding the best function within this family is a very diﬃcult\noptimization problem.\nIn practice, the learning algorithm does not actually ﬁnd the best function, but merely\none that signiﬁcantly reduces the training error. These additional limitations, such as\nthe imperfection of the optimization algorithm, mean that the learning algorithm’s\neﬀective capacity may be less than the representational capacity of the model\nfamily."
+    },
+    "220": {
+      "doc_id": 220,
+      "file_name": "ML_lec1_Dr Marwa Mamdouh.pdf",
+      "page_number": 55,
+      "original_text": "Introduction\nChanging a model capacity\nFigure(1.5): Illustrate the relationship between capacity and error. \nGeneralization error \nTraining  error \n0\nError\nCapacity\nGeneralization gap\nOverfitting zone\nUnderfitting zone\nOptimal capacity"
+    }
+  },
+  "inverted_index": {
+    "abilities": [
+      171
+    ],
+    "ability": [
+      143,
+      208,
+      210,
+      215
+    ],
+    "able": [
+      168,
+      211
+    ],
+    "absolutely": [
+      61
+    ],
+    "account": [
+      131
+    ],
+    "accounts": [
+      108
+    ],
+    "accuracy": [
+      143,
+      171,
+      200,
+      201
+    ],
+    "accurate": [
+      141,
+      203
+    ],
+    "accurately": [
+      138,
+      203,
+      206,
+      207
+    ],
+    "achieve": [
+      203
+    ],
+    "act": [
+      186
+    ],
+    "action": [
+      188,
+      189
+    ],
+    "actions": [
+      188
+    ],
+    "actual": [
+      8,
+      31,
+      34,
+      113
+    ],
+    "actually": [
+      39,
+      219
+    ],
+    "add": [
+      12
+    ],
+    "added": [
+      12
+    ],
+    "adding": [
+      218
+    ],
+    "addition": [
+      64
+    ],
+    "additional": [
+      219
+    ],
+    "adjusting": [
+      112
+    ],
+    "affects": [
+      156
+    ],
+    "age": [
+      14,
+      111
+    ],
+    "agenda": [
+      1,
+      59,
+      136
+    ],
+    "agent": [
+      186,
+      187,
+      188,
+      189,
+      190
+    ],
+    "agents": [
+      9
+    ],
+    "aims": [
+      149
+    ],
+    "air": [
+      176,
+      177
+    ],
+    "algorithm": [
+      5,
+      19,
+      61,
+      112,
+      114,
+      120,
+      141,
+      144,
+      148,
+      149,
+      163,
+      168,
+      171,
+      172,
+      175,
+      200,
+      203,
+      204,
+      208,
+      210,
+      211,
+      214,
+      215,
+      216,
+      218,
+      219
+    ],
+    "algorithms": [
+      102,
+      105,
+      117,
+      173,
+      174,
+      175,
+      194,
+      217,
+      219
+    ],
+    "allowed": [
+      131,
+      173,
+      216
+    ],
+    "allowing": [
+      3,
+      126
+    ],
+    "allows": [
+      106,
+      192,
+      193,
+      199
+    ],
+    "alongside": [
+      131
+    ],
+    "also": [
+      107,
+      147,
+      150,
+      171,
+      175,
+      176,
+      187,
+      192,
+      194,
+      195
+    ],
+    "altering": [
+      211
+    ],
+    "alternative": [
+      180
+    ],
+    "always": [
+      177
+    ],
+    "among": [
+      192
+    ],
+    "amount": [
+      6,
+      60,
+      61,
+      104,
+      178,
+      217
+    ],
+    "analysis": [
+      62,
+      122,
+      144,
+      146,
+      192
+    ],
+    "analytical": [
+      37
+    ],
+    "analyze": [
+      102
+    ],
+    "another": [
+      156,
+      170
+    ],
+    "answers": [
+      18
+    ],
+    "applicable": [
+      37,
+      66,
+      104
+    ],
+    "application": [
+      179
+    ],
+    "applications": [
+      1,
+      66,
+      136,
+      144
+    ],
+    "applied": [
+      132
+    ],
+    "apply": [
+      131
+    ],
+    "approach": [
+      118,
+      188,
+      194
+    ],
+    "appropriate": [
+      141,
+      144,
+      217
+    ],
+    "arbitrary": [
+      113
+    ],
+    "area": [
+      143
+    ],
+    "arise": [
+      192
+    ],
+    "articles": [
+      101
+    ],
+    "artificial": [
+      181
+    ],
+    "ascent": [
+      163
+    ],
+    "aspects": [
+      143
+    ],
+    "assess": [
+      143,
+      156,
+      201
+    ],
+    "assign": [
+      138,
+      149
+    ],
+    "assigned": [
+      203
+    ],
+    "assigning": [
+      144
+    ],
+    "assigns": [
+      151
+    ],
+    "assistant": [
+      104
+    ],
+    "associated": [
+      140,
+      148,
+      151,
+      175,
+      218
+    ],
+    "assumes": [
+      106,
+      122
+    ],
+    "assuming": [
+      108
+    ],
+    "attached": [
+      15
+    ],
+    "attributes": [
+      5
+    ],
+    "audio": [
+      104
+    ],
+    "autocomplete": [
+      102
+    ],
+    "autoencoder": [
+      181
+    ],
+    "automatic": [
+      203
+    ],
+    "automatically": [
+      101
+    ],
+    "avoiding": [
+      127
+    ],
+    "axis": [
+      21
+    ],
+    "b": [
+      7,
+      8,
+      22,
+      198
+    ],
+    "baby": [
+      187
+    ],
+    "base": [
+      12,
+      13,
+      15,
+      111
+    ],
+    "based": [
+      4,
+      12,
+      13,
+      60,
+      101,
+      102,
+      105,
+      125,
+      128,
+      138,
+      142,
+      144,
+      151,
+      168,
+      175,
+      185,
+      186,
+      193,
+      198
+    ],
+    "bases": [
+      181
+    ],
+    "basics": [
+      132,
+      136
+    ],
+    "becomes": [
+      35
+    ],
+    "bedroom": [
+      111
+    ],
+    "bedrooms": [
+      4,
+      5
+    ],
+    "behave": [
+      186
+    ],
+    "behavior": [
+      101,
+      187
+    ],
+    "behind": [
+      157
+    ],
+    "believe": [
+      107
+    ],
+    "belonging": [
+      149
+    ],
+    "belongs": [
+      148,
+      151,
+      152,
+      183
+    ],
+    "benign": [
+      154
+    ],
+    "best": [
+      3,
+      25,
+      27,
+      28,
+      29,
+      30,
+      31,
+      37,
+      118,
+      127,
+      217,
+      219
+    ],
+    "beyond": [
+      175,
+      187
+    ],
+    "bias": [
+      13,
+      15,
+      16,
+      21,
+      22,
+      25
+    ],
+    "big": [
+      184
+    ],
+    "binary": [
+      105,
+      146,
+      147,
+      155,
+      156
+    ],
+    "blank": [
+      66
+    ],
+    "blood": [
+      60,
+      178
+    ],
+    "blue": [
+      40,
+      41,
+      120
+    ],
+    "board": [
+      190
+    ],
+    "bought": [
+      102
+    ],
+    "breast": [
+      60
+    ],
+    "brest": [
+      178,
+      197
+    ],
+    "broadly": [
+      173
+    ],
+    "build": [
+      1,
+      4,
+      61,
+      141,
+      185
+    ],
+    "building": [
+      10,
+      11,
+      132,
+      141,
+      204
+    ],
+    "buy": [
+      102,
+      105
+    ],
+    "buying": [
+      105
+    ],
+    "bx": [
+      7
+    ],
+    "c": [
+      176
+    ],
+    "calculated": [
+      21,
+      156
+    ],
+    "call": [
+      176
+    ],
+    "called": [
+      13,
+      15,
+      107,
+      177,
+      192
+    ],
+    "cancer": [
+      179
+    ],
+    "cancers": [
+      60,
+      178,
+      197
+    ],
+    "cannot": [
+      108
+    ],
+    "capacity": [
+      211,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220
+    ],
+    "capture": [
+      122,
+      125,
+      126,
+      130,
+      211
+    ],
+    "captured": [
+      131
+    ],
+    "captures": [
+      103
+    ],
+    "capturing": [
+      180
+    ],
+    "card": [
+      103
+    ],
+    "carefully": [
+      126
+    ],
+    "carried": [
+      171
+    ],
+    "cars": [
+      128,
+      129,
+      131
+    ],
+    "case": [
+      14,
+      35,
+      120,
+      126
+    ],
+    "cases": [
+      3,
+      132,
+      219
+    ],
+    "categorical": [
+      59,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      138,
+      139,
+      182,
+      183,
+      198
+    ],
+    "categories": [
+      2,
+      138,
+      139,
+      144,
+      183
+    ],
+    "categorized": [
+      173
+    ],
+    "category": [
+      148,
+      203
+    ],
+    "categorylabel": [
+      183
+    ],
+    "central": [
+      210
+    ],
+    "certain": [
+      6,
+      62,
+      66,
+      157,
+      192,
+      194
+    ],
+    "challenge": [
+      194
+    ],
+    "challenges": [
+      210
+    ],
+    "change": [
+      8,
+      20,
+      108,
+      114,
+      156
+    ],
+    "changed": [
+      29,
+      30
+    ],
+    "changes": [
+      114
+    ],
+    "changing": [
+      218,
+      219,
+      220
+    ],
+    "characteristic": [
+      143,
+      183
+    ],
+    "characteristics": [
+      139,
+      140,
+      141,
+      142,
+      143,
+      144
+    ],
+    "charge": [
+      9,
+      12
+    ],
+    "chess": [
+      190
+    ],
+    "choice": [
+      144,
+      218
+    ],
+    "choose": [
+      24,
+      25,
+      218
+    ],
+    "choosing": [
+      117,
+      118,
+      126,
+      141,
+      215
+    ],
+    "chosen": [
+      126
+    ],
+    "churn": [
+      144
+    ],
+    "class": [
+      105,
+      138,
+      139,
+      140,
+      141,
+      142,
+      147,
+      148,
+      149,
+      151,
+      152,
+      157,
+      169,
+      198
+    ],
+    "classes": [
+      2,
+      138,
+      139,
+      144,
+      149,
+      175,
+      185
+    ],
+    "classication": [
+      171,
+      203
+    ],
+    "classied": [
+      172
+    ],
+    "classification": [
+      2,
+      101,
+      104,
+      105,
+      132,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      146,
+      154,
+      170,
+      184,
+      192,
+      197,
+      198
+    ],
+    "classifications": [
+      143,
+      196
+    ],
+    "classify": [
+      105,
+      175
+    ],
+    "clean": [
+      62
+    ],
+    "cleaned": [
+      64
+    ],
+    "cleaning": [
+      59,
+      63,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      204
+    ],
+    "clear": [
+      37,
+      130,
+      131
+    ],
+    "close": [
+      120
+    ],
+    "closely": [
+      126
+    ],
+    "cluster": [
+      192
+    ],
+    "clustering": [
+      101,
+      170,
+      174,
+      184,
+      185,
+      191,
+      192,
+      193
+    ],
+    "clusters": [
+      174,
+      192
+    ],
+    "coded": [
+      147
+    ],
+    "coefficient": [
+      114,
+      123
+    ],
+    "coefficients": [
+      108,
+      113,
+      114,
+      151
+    ],
+    "collaborative": [
+      101
+    ],
+    "collected": [
+      62,
+      66,
+      129,
+      209
+    ],
+    "collection": [
+      66,
+      170,
+      176,
+      177
+    ],
+    "column": [
+      176
+    ],
+    "combination": [
+      12,
+      147,
+      150,
+      152
+    ],
+    "come": [
+      13,
+      16
+    ],
+    "comes": [
+      194
+    ],
+    "commerce": [
+      9
+    ],
+    "common": [
+      118,
+      144,
+      170,
+      176,
+      184
+    ],
+    "commonly": [
+      186,
+      194
+    ],
+    "company": [
+      103,
+      105
+    ],
+    "comparing": [
+      9
+    ],
+    "complex": [
+      3,
+      104,
+      122,
+      217
+    ],
+    "complexity": [
+      217
+    ],
+    "compress": [
+      64,
+      194
+    ],
+    "computational": [
+      194
+    ],
+    "compute": [
+      24
+    ],
+    "computer": [
+      16,
+      169
+    ],
+    "computers": [
+      0,
+      98,
+      135
+    ],
+    "computing": [
+      113
+    ],
+    "concept": [
+      132,
+      156
+    ],
+    "concepts": [
+      14,
+      15
+    ],
+    "concerned": [
+      144
+    ],
+    "consider": [
+      35,
+      131,
+      187
+    ],
+    "consists": [
+      174
+    ],
+    "constant": [
+      15,
+      21,
+      108
+    ],
+    "contain": [
+      66,
+      177
+    ],
+    "containing": [
+      174,
+      175,
+      176
+    ],
+    "contains": [
+      4,
+      61,
+      177
+    ],
+    "context": [
+      113,
+      174
+    ],
+    "continues": [
+      199,
+      206
+    ],
+    "continuous": [
+      2,
+      5,
+      18,
+      104,
+      107,
+      182,
+      183,
+      199,
+      207,
+      213
+    ],
+    "control": [
+      211,
+      215
+    ],
+    "controls": [
+      117
+    ],
+    "convergence": [
+      117,
+      118
+    ],
+    "converges": [
+      114,
+      117,
+      120
+    ],
+    "conversely": [
+      126
+    ],
+    "convert": [
+      62
+    ],
+    "core": [
+      185
+    ],
+    "corpus": [
+      102
+    ],
+    "correct": [
+      143,
+      171,
+      188
+    ],
+    "correctly": [
+      172
+    ],
+    "correspond": [
+      210
+    ],
+    "corresponding": [
+      13,
+      15,
+      21,
+      108,
+      129,
+      155
+    ],
+    "corresponds": [
+      15,
+      35,
+      36,
+      176
+    ],
+    "cost": [
+      1,
+      15,
+      24,
+      35,
+      36,
+      37,
+      39,
+      112,
+      113,
+      114,
+      120
+    ],
+    "could": [
+      9,
+      66,
+      163
+    ],
+    "course": [
+      173,
+      175,
+      177,
+      185,
+      187
+    ],
+    "cream": [
+      125
+    ],
+    "create": [
+      2,
+      5
+    ],
+    "created": [
+      131
+    ],
+    "credit": [
+      103
+    ],
+    "crime": [
+      9,
+      14
+    ],
+    "critical": [
+      61,
+      144
+    ],
+    "cross": [
+      204
+    ],
+    "crosses": [
+      21
+    ],
+    "crossvalidation": [
+      127
+    ],
+    "crucial": [
+      117,
+      147,
+      156
+    ],
+    "cubic": [
+      123,
+      131
+    ],
+    "current": [
+      187
+    ],
+    "curvature": [
+      123
+    ],
+    "curve": [
+      120,
+      131,
+      143
+    ],
+    "customer": [
+      144,
+      184,
+      193
+    ],
+    "daily": [
+      125
+    ],
+    "data": [
+      1,
+      3,
+      5,
+      14,
+      18,
+      21,
+      59,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      101,
+      102,
+      103,
+      104,
+      105,
+      114,
+      126,
+      127,
+      129,
+      130,
+      131,
+      138,
+      140,
+      141,
+      142,
+      144,
+      148,
+      149,
+      151,
+      152,
+      168,
+      172,
+      176,
+      177,
+      180,
+      184,
+      185,
+      192,
+      194,
+      195,
+      198,
+      199,
+      201,
+      204,
+      206,
+      207,
+      211,
+      217
+    ],
+    "datadriven": [
+      180
+    ],
+    "dataset": [
+      1,
+      4,
+      59,
+      61,
+      62,
+      93,
+      94,
+      95,
+      96,
+      97,
+      140,
+      148,
+      173,
+      174,
+      175,
+      176,
+      177,
+      200,
+      201,
+      204
+    ],
+    "datasets": [
+      37
+    ],
+    "day": [
+      9,
+      133,
+      164,
+      177
+    ],
+    "dealing": [
+      59
+    ],
+    "deals": [
+      2
+    ],
+    "decided": [
+      14
+    ],
+    "decides": [
+      190
+    ],
+    "decision": [
+      105
+    ],
+    "decisions": [
+      144,
+      180,
+      184
+    ],
+    "decoding": [
+      104
+    ],
+    "decrease": [
+      119,
+      130,
+      131
+    ],
+    "deep": [
+      174,
+      181
+    ],
+    "define": [
+      113,
+      158
+    ],
+    "defined": [
+      113,
+      190
+    ],
+    "defines": [
+      192
+    ],
+    "definition": [
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176
+    ],
+    "deg": [
+      176
+    ],
+    "degrade": [
+      194
+    ],
+    "degree": [
+      126,
+      127,
+      192
+    ],
+    "degrees": [
+      127
+    ],
+    "deliberative": [
+      188
+    ],
+    "demonstrate": [
+      128
+    ],
+    "dened": [
+      209
+    ],
+    "denoising": [
+      174
+    ],
+    "denoted": [
+      19,
+      107
+    ],
+    "density": [
+      174
+    ],
+    "dependen": [
+      18
+    ],
+    "dependent": [
+      2,
+      3,
+      5,
+      7,
+      8,
+      36,
+      106,
+      107,
+      122,
+      147,
+      151,
+      175,
+      185
+    ],
+    "depending": [
+      190
+    ],
+    "deployed": [
+      172
+    ],
+    "derivative": [
+      114
+    ],
+    "deriving": [
+      192
+    ],
+    "descant": [
+      25
+    ],
+    "descent": [
+      1,
+      37,
+      38,
+      45,
+      112,
+      113,
+      114,
+      117
+    ],
+    "descentalgorithm": [
+      42
+    ],
+    "describe": [
+      140,
+      177
+    ],
+    "described": [
+      170,
+      177
+    ],
+    "describing": [
+      176
+    ],
+    "description": [
+      4
+    ],
+    "descriptive": [
+      185
+    ],
+    "design": [
+      171,
+      176,
+      177
+    ],
+    "despite": [
+      146
+    ],
+    "detailed": [
+      106
+    ],
+    "detection": [
+      60,
+      144,
+      178,
+      179,
+      197
+    ],
+    "detections": [
+      184
+    ],
+    "determine": [
+      27,
+      28,
+      29,
+      30,
+      61,
+      117,
+      127,
+      197
+    ],
+    "determined": [
+      218
+    ],
+    "determines": [
+      114,
+      123,
+      172
+    ],
+    "determining": [
+      210
+    ],
+    "develop": [
+      186,
+      193
+    ],
+    "diagnosis": [
+      144
+    ],
+    "diagnostic": [
+      184
+    ],
+    "dicult": [
+      219
+    ],
+    "dierent": [
+      175,
+      176,
+      177
+    ],
+    "difference": [
+      31,
+      113
+    ],
+    "differences": [
+      8
+    ],
+    "different": [
+      35,
+      36,
+      41,
+      62,
+      127,
+      139,
+      143
+    ],
+    "digit": [
+      179,
+      202,
+      203
+    ],
+    "digits": [
+      202
+    ],
+    "dimensional": [
+      64,
+      194
+    ],
+    "dimensionality": [
+      59,
+      63,
+      92,
+      184,
+      191,
+      194,
+      195,
+      204
+    ],
+    "dimensions": [
+      37
+    ],
+    "direction": [
+      112,
+      113,
+      123,
+      156,
+      176,
+      177
+    ],
+    "directly": [
+      104
+    ],
+    "discerns": [
+      148
+    ],
+    "discover": [
+      193
+    ],
+    "discreet": [
+      182,
+      183
+    ],
+    "discrete": [
+      2,
+      198,
+      206,
+      207,
+      212
+    ],
+    "discuss": [
+      61
+    ],
+    "discussing": [
+      1
+    ],
+    "disease": [
+      157
+    ],
+    "dissimilar": [
+      192
+    ],
+    "distance": [
+      9
+    ],
+    "distinct": [
+      193
+    ],
+    "distribution": [
+      142,
+      174
+    ],
+    "divergence": [
+      117,
+      120
+    ],
+    "divide": [
+      200,
+      204
+    ],
+    "divided": [
+      21
+    ],
+    "divides": [
+      101
+    ],
+    "dividing": [
+      21,
+      174
+    ],
+    "dm": [
+      44,
+      116
+    ],
+    "doesnt": [
+      101,
+      102,
+      104,
+      130
+    ],
+    "dont": [
+      9,
+      25,
+      185,
+      203
+    ],
+    "downward": [
+      131
+    ],
+    "dr": [
+      0,
+      98,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166
+    ],
+    "draw": [
+      27,
+      28,
+      29,
+      30
+    ],
+    "drop": [
+      120
+    ],
+    "drops": [
+      120
+    ],
+    "dscatterplotsor": [
+      195
+    ],
+    "e": [
+      34,
+      151,
+      169,
+      173,
+      174,
+      175
+    ],
+    "eective": [
+      219
+    ],
+    "effectively": [
+      118
+    ],
+    "efficiency": [
+      128,
+      129,
+      130,
+      131
+    ],
+    "efficient": [
+      180
+    ],
+    "eg": [
+      101,
+      181,
+      200,
+      201
+    ],
+    "either": [
+      104
+    ],
+    "email": [
+      139,
+      179
+    ],
+    "emam": [
+      0,
+      98,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165
+    ],
+    "end": [
+      9,
+      190
+    ],
+    "energy": [
+      176,
+      179,
+      184
+    ],
+    "engine": [
+      190
+    ],
+    "enough": [
+      120,
+      203
+    ],
+    "ensures": [
+      150
+    ],
+    "entire": [
+      158,
+      173,
+      174
+    ],
+    "entry": [
+      170
+    ],
+    "envelopes": [
+      202,
+      203
+    ],
+    "environment": [
+      175,
+      186,
+      187,
+      188,
+      189,
+      190
+    ],
+    "equals": [
+      151
+    ],
+    "equation": [
+      3,
+      7,
+      14,
+      22,
+      160
+    ],
+    "equations": [
+      20
+    ],
+    "equivalent": [
+      171
+    ],
+    "error": [
+      24,
+      66,
+      108,
+      113,
+      171,
+      172,
+      200,
+      201,
+      203,
+      209,
+      210,
+      211,
+      214,
+      219,
+      220
+    ],
+    "errors": [
+      31,
+      33
+    ],
+    "essential": [
+      61,
+      118
+    ],
+    "establish": [
+      185
+    ],
+    "estate": [
+      9
+    ],
+    "estimate": [
+      6,
+      9,
+      60,
+      150,
+      178,
+      209
+    ],
+    "estimated": [
+      19
+    ],
+    "estimates": [
+      2,
+      151
+    ],
+    "estimating": [
+      141,
+      149
+    ],
+    "estimation": [
+      174
+    ],
+    "etc": [
+      118,
+      177,
+      183
+    ],
+    "evaluate": [
+      171,
+      172,
+      204
+    ],
+    "evaluated": [
+      143
+    ],
+    "evaluation": [
+      143,
+      204
+    ],
+    "event": [
+      152,
+      156,
+      157,
+      170
+    ],
+    "ever": [
+      180
+    ],
+    "every": [
+      119
+    ],
+    "everyday": [
+      180
+    ],
+    "ex": [
+      37,
+      160
+    ],
+    "examine": [
+      61
+    ],
+    "example": [
+      4,
+      5,
+      10,
+      45,
+      101,
+      102,
+      103,
+      110,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      139,
+      152,
+      157,
+      170,
+      172,
+      175,
+      176,
+      177,
+      190,
+      193,
+      195,
+      202,
+      203,
+      216
+    ],
+    "examples": [
+      1,
+      60,
+      102,
+      103,
+      132,
+      136,
+      171,
+      174,
+      176,
+      177,
+      178,
+      202,
+      209
+    ],
+    "executed": [
+      62
+    ],
+    "existence": [
+      185
+    ],
+    "expect": [
+      21
+    ],
+    "expectancy": [
+      6
+    ],
+    "expected": [
+      172,
+      209
+    ],
+    "experience": [
+      169,
+      173,
+      174,
+      175
+    ],
+    "experiences": [
+      175
+    ],
+    "experiment": [
+      118,
+      127
+    ],
+    "explain": [
+      157
+    ],
+    "explained": [
+      108
+    ],
+    "explanation": [
+      106,
+      112
+    ],
+    "explicit": [
+      101,
+      102
+    ],
+    "explicitly": [
+      174
+    ],
+    "exploratory": [
+      188,
+      192
+    ],
+    "exposure": [
+      156
+    ],
+    "express": [
+      158
+    ],
+    "expressed": [
+      7,
+      108
+    ],
+    "extension": [
+      106
+    ],
+    "extra": [
+      12
+    ],
+    "extraction": [
+      59
+    ],
+    "fact": [
+      218
+    ],
+    "factor": [
+      15
+    ],
+    "factors": [
+      4,
+      15,
+      61,
+      144,
+      210
+    ],
+    "faculty": [
+      0,
+      98,
+      135
+    ],
+    "falls": [
+      152
+    ],
+    "familiar": [
+      66
+    ],
+    "familiarize": [
+      132
+    ],
+    "family": [
+      218,
+      219
+    ],
+    "faster": [
+      131
+    ],
+    "favor": [
+      157
+    ],
+    "feasible": [
+      62
+    ],
+    "feature": [
+      13,
+      14,
+      15,
+      21,
+      22,
+      59,
+      63,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      102,
+      142,
+      155,
+      158,
+      170,
+      176,
+      194,
+      195
+    ],
+    "features": [
+      2,
+      4,
+      5,
+      9,
+      14,
+      15,
+      21,
+      60,
+      105,
+      138,
+      140,
+      141,
+      144,
+      147,
+      150,
+      152,
+      167,
+      170,
+      174,
+      175,
+      177,
+      185,
+      199,
+      205,
+      206,
+      207,
+      218
+    ],
+    "featuresthe": [
+      10
+    ],
+    "feed": [
+      61
+    ],
+    "feedback": [
+      101,
+      175,
+      187,
+      188
+    ],
+    "female": [
+      183
+    ],
+    "field": [
+      187
+    ],
+    "fields": [
+      66
+    ],
+    "figure": [
+      202,
+      212,
+      213,
+      220
+    ],
+    "filtering": [
+      101
+    ],
+    "final": [
+      200,
+      204
+    ],
+    "find": [
+      3,
+      7,
+      8,
+      17,
+      37,
+      112,
+      132,
+      199
+    ],
+    "finding": [
+      60,
+      168
+    ],
+    "first": [
+      157
+    ],
+    "fit": [
+      26,
+      31,
+      104,
+      126,
+      212,
+      213
+    ],
+    "fitclassify": [
+      206,
+      207
+    ],
+    "fits": [
+      3,
+      27,
+      28,
+      29,
+      30
+    ],
+    "fitsclassify": [
+      211
+    ],
+    "fitting": [
+      1,
+      126,
+      127
+    ],
+    "five": [
+      10
+    ],
+    "floor": [
+      111
+    ],
+    "following": [
+      36,
+      132,
+      184
+    ],
+    "follows": [
+      108,
+      114
+    ],
+    "footage": [
+      4,
+      5
+    ],
+    "forecasting": [
+      184
+    ],
+    "format": [
+      62,
+      64
+    ],
+    "formed": [
+      22
+    ],
+    "formula": [
+      9,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "formulation": [
+      111
+    ],
+    "found": [
+      14
+    ],
+    "four": [
+      10,
+      15,
+      177
+    ],
+    "fraction": [
+      183
+    ],
+    "fraud": [
+      144
+    ],
+    "fraudulent": [
+      103
+    ],
+    "friend": [
+      101
+    ],
+    "friends": [
+      101
+    ],
+    "fscore": [
+      143
+    ],
+    "fuel": [
+      128,
+      129,
+      130,
+      131
+    ],
+    "function": [
+      1,
+      3,
+      19,
+      24,
+      36,
+      39,
+      112,
+      113,
+      114,
+      132,
+      147,
+      150,
+      151,
+      152,
+      153,
+      158,
+      159,
+      163,
+      188,
+      219
+    ],
+    "functions": [
+      152,
+      215,
+      216,
+      218
+    ],
+    "functionvisualization": [
+      35,
+      36,
+      37
+    ],
+    "fundamental": [
+      112
+    ],
+    "future": [
+      185
+    ],
+    "gallon": [
+      128,
+      129
+    ],
+    "game": [
+      190
+    ],
+    "games": [
+      184
+    ],
+    "gap": [
+      210,
+      211,
+      220
+    ],
+    "gathered": [
+      62
+    ],
+    "gender": [
+      183
+    ],
+    "generalization": [
+      126,
+      208,
+      209,
+      210,
+      212,
+      213,
+      214,
+      220
+    ],
+    "generalize": [
+      141,
+      216
+    ],
+    "generally": [
+      217
+    ],
+    "generated": [
+      174
+    ],
+    "get": [
+      16
+    ],
+    "gets": [
+      36
+    ],
+    "give": [
+      12
+    ],
+    "given": [
+      3,
+      18,
+      22,
+      60,
+      168,
+      183,
+      185,
+      186,
+      199
+    ],
+    "gives": [
+      9,
+      13,
+      185
+    ],
+    "global": [
+      176
+    ],
+    "glucose": [
+      60,
+      178
+    ],
+    "go": [
+      10,
+      21,
+      40,
+      131
+    ],
+    "goal": [
+      2,
+      4,
+      7,
+      102,
+      104,
+      105,
+      138,
+      141,
+      147,
+      186,
+      198
+    ],
+    "goes": [
+      21
+    ],
+    "going": [
+      15
+    ],
+    "good": [
+      9,
+      61,
+      101,
+      157,
+      212,
+      213
+    ],
+    "google": [
+      102
+    ],
+    "gradient": [
+      1,
+      25,
+      37,
+      38,
+      42,
+      45,
+      112,
+      113,
+      114,
+      117,
+      119,
+      163
+    ],
+    "gradually": [
+      180
+    ],
+    "graph": [
+      36,
+      131
+    ],
+    "graphically": [
+      32
+    ],
+    "grassy": [
+      40
+    ],
+    "great": [
+      192
+    ],
+    "greater": [
+      151,
+      180
+    ],
+    "green": [
+      120
+    ],
+    "grid": [
+      118
+    ],
+    "ground": [
+      188
+    ],
+    "group": [
+      101,
+      156,
+      192,
+      198
+    ],
+    "groups": [
+      193
+    ],
+    "guess": [
+      12
+    ],
+    "h": [
+      19,
+      35
+    ],
+    "hand": [
+      203
+    ],
+    "handle": [
+      104
+    ],
+    "handwritten": [
+      179,
+      202,
+      203
+    ],
+    "head": [
+      12
+    ],
+    "height": [
+      21
+    ],
+    "heights": [
+      177
+    ],
+    "help": [
+      61,
+      143
+    ],
+    "helps": [
+      156
+    ],
+    "heres": [
+      106,
+      112
+    ],
+    "heterogeneous": [
+      177
+    ],
+    "high": [
+      37,
+      40,
+      41,
+      120,
+      194,
+      215,
+      217
+    ],
+    "highdimensional": [
+      195
+    ],
+    "higher": [
+      217
+    ],
+    "higherdegree": [
+      126
+    ],
+    "highest": [
+      123
+    ],
+    "histograms": [
+      195
+    ],
+    "historical": [
+      103,
+      105
+    ],
+    "history": [
+      102
+    ],
+    "horizontal": [
+      21
+    ],
+    "hour": [
+      129
+    ],
+    "house": [
+      4,
+      5,
+      6,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      111
+    ],
+    "houses": [
+      4,
+      5,
+      9,
+      10
+    ],
+    "housing": [
+      1,
+      10,
+      11
+    ],
+    "however": [
+      125
+    ],
+    "humans": [
+      180
+    ],
+    "hx": [
+      31,
+      32,
+      44,
+      116
+    ],
+    "hxx": [
+      35
+    ],
+    "hxxx": [
+      124
+    ],
+    "hxxxx": [
+      111
+    ],
+    "hyperparameter": [
+      114,
+      117
+    ],
+    "hyperplane": [
+      206,
+      207
+    ],
+    "hypothesis": [
+      19,
+      35,
+      36,
+      159,
+      215,
+      216,
+      217
+    ],
+    "hypothesizes": [
+      36
+    ],
+    "ice": [
+      125
+    ],
+    "id": [
+      132
+    ],
+    "idea": [
+      128,
+      157
+    ],
+    "identify": [
+      103,
+      143
+    ],
+    "identity": [
+      203
+    ],
+    "ie": [
+      21,
+      35,
+      60,
+      168,
+      177,
+      185,
+      194,
+      208,
+      211
+    ],
+    "illustrate": [
+      220
+    ],
+    "illustrating": [
+      131
+    ],
+    "illustration": [
+      212,
+      213
+    ],
+    "image": [
+      144,
+      170,
+      203
+    ],
+    "imagine": [
+      4,
+      40
+    ],
+    "imperfection": [
+      219
+    ],
+    "implement": [
+      45
+    ],
+    "implicitly": [
+      174
+    ],
+    "importance": [
+      180
+    ],
+    "important": [
+      14,
+      15,
+      64
+    ],
+    "improve": [
+      180
+    ],
+    "improves": [
+      169,
+      186
+    ],
+    "inappropriate": [
+      117
+    ],
+    "include": [
+      5,
+      66,
+      170,
+      184,
+      216
+    ],
+    "includes": [
+      103,
+      140,
+      185,
+      187
+    ],
+    "including": [
+      4,
+      112,
+      117,
+      144
+    ],
+    "incorrect": [
+      171
+    ],
+    "increase": [
+      21,
+      125
+    ],
+    "increased": [
+      131
+    ],
+    "increases": [
+      130,
+      216
+    ],
+    "independent": [
+      2,
+      3,
+      5,
+      7,
+      8,
+      18,
+      106,
+      107,
+      108,
+      122,
+      140,
+      147,
+      151,
+      175,
+      185
+    ],
+    "indicating": [
+      148
+    ],
+    "indicators": [
+      105
+    ],
+    "individual": [
+      6
+    ],
+    "infer": [
+      9,
+      12
+    ],
+    "influence": [
+      5,
+      9,
+      107
+    ],
+    "information": [
+      0,
+      4,
+      12,
+      61,
+      64,
+      98,
+      135,
+      171,
+      187,
+      192,
+      194
+    ],
+    "informed": [
+      144
+    ],
+    "initialize": [
+      113
+    ],
+    "initially": [
+      120
+    ],
+    "input": [
+      60,
+      150,
+      152,
+      158,
+      167,
+      175,
+      209,
+      216,
+      218
+    ],
+    "inputs": [
+      60,
+      168,
+      208
+    ],
+    "inputsnot": [
+      208
+    ],
+    "instance": [
+      66,
+      177,
+      183,
+      187,
+      197
+    ],
+    "instances": [
+      138,
+      198
+    ],
+    "instead": [
+      104,
+      203
+    ],
+    "insucient": [
+      217
+    ],
+    "integer": [
+      183
+    ],
+    "intelligence": [
+      181
+    ],
+    "intended": [
+      214
+    ],
+    "intensities": [
+      203
+    ],
+    "interact": [
+      175
+    ],
+    "interaction": [
+      188
+    ],
+    "interactions": [
+      186
+    ],
+    "intercept": [
+      8,
+      28,
+      29,
+      30,
+      108,
+      151
+    ],
+    "interested": [
+      102,
+      172
+    ],
+    "interests": [
+      101,
+      193
+    ],
+    "intersects": [
+      8
+    ],
+    "introduce": [
+      157
+    ],
+    "introduction": [
+      61,
+      62,
+      63,
+      136,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220
+    ],
+    "involve": [
+      104
+    ],
+    "involves": [
+      7,
+      104,
+      141
+    ],
+    "iny": [
+      20
+    ],
+    "issues": [
+      117
+    ],
+    "items": [
+      102
+    ],
+    "iteration": [
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      114,
+      117,
+      119
+    ],
+    "iterations": [
+      24,
+      45,
+      114
+    ],
+    "iterative": [
+      39
+    ],
+    "iteratively": [
+      112,
+      113
+    ],
+    "j": [
+      35,
+      36,
+      37,
+      39,
+      40,
+      41,
+      43,
+      44,
+      114,
+      116,
+      119
+    ],
+    "jd": [
+      44,
+      116
+    ],
+    "job": [
+      19
+    ],
+    "jth": [
+      114
+    ],
+    "keep": [
+      120
+    ],
+    "key": [
+      61,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144
+    ],
+    "kind": [
+      173
+    ],
+    "kinds": [
+      170
+    ],
+    "know": [
+      9,
+      185,
+      203
+    ],
+    "knowledge": [
+      180,
+      181,
+      192
+    ],
+    "known": [
+      140,
+      147,
+      150
+    ],
+    "label": [
+      14,
+      21,
+      22,
+      138,
+      139,
+      140,
+      142,
+      148,
+      157,
+      175,
+      183,
+      188
+    ],
+    "labeled": [
+      18,
+      101,
+      102,
+      103,
+      148
+    ],
+    "labels": [
+      14,
+      101,
+      141,
+      142,
+      198
+    ],
+    "landscape": [
+      40
+    ],
+    "language": [
+      104
+    ],
+    "large": [
+      37,
+      102,
+      120,
+      183,
+      211
+    ],
+    "lead": [
+      117
+    ],
+    "leading": [
+      126
+    ],
+    "learn": [
+      5,
+      61,
+      138,
+      148,
+      168,
+      169,
+      174,
+      175,
+      187,
+      188,
+      201
+    ],
+    "learning": [
+      2,
+      14,
+      18,
+      19,
+      21,
+      22,
+      39,
+      58,
+      60,
+      61,
+      101,
+      102,
+      103,
+      112,
+      114,
+      117,
+      118,
+      120,
+      132,
+      138,
+      141,
+      145,
+      146,
+      148,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      194,
+      196,
+      198,
+      200,
+      201,
+      202,
+      203,
+      204,
+      208,
+      209,
+      210,
+      211,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219
+    ],
+    "learns": [
+      103,
+      117,
+      148,
+      187
+    ],
+    "least": [
+      9,
+      32,
+      33,
+      120
+    ],
+    "leastsquares": [
+      31
+    ],
+    "lecture": [
+      58,
+      132
+    ],
+    "left": [
+      66
+    ],
+    "length": [
+      59,
+      91,
+      177
+    ],
+    "less": [
+      186,
+      219
+    ],
+    "lets": [
+      9,
+      10,
+      125,
+      131,
+      157
+    ],
+    "leukemia": [
+      60,
+      178,
+      197
+    ],
+    "life": [
+      6,
+      180
+    ],
+    "light": [
+      176
+    ],
+    "like": [
+      4,
+      36,
+      101,
+      104,
+      118,
+      127,
+      129,
+      132,
+      174,
+      185
+    ],
+    "likely": [
+      101,
+      105,
+      211
+    ],
+    "limitations": [
+      219
+    ],
+    "limited": [
+      194
+    ],
+    "line": [
+      1,
+      8,
+      17,
+      21,
+      22,
+      27,
+      28,
+      29,
+      30,
+      35,
+      130
+    ],
+    "linear": [
+      1,
+      3,
+      5,
+      6,
+      7,
+      8,
+      12,
+      20,
+      22,
+      23,
+      33,
+      39,
+      106,
+      107,
+      108,
+      109,
+      112,
+      113,
+      122,
+      123,
+      125,
+      128,
+      130,
+      132,
+      147,
+      150,
+      152,
+      158,
+      163,
+      198,
+      199,
+      205,
+      206,
+      207,
+      216
+    ],
+    "linearity": [
+      152
+    ],
+    "lines": [
+      35
+    ],
+    "local": [
+      40,
+      41
+    ],
+    "location": [
+      5,
+      9
+    ],
+    "logarithm": [
+      158
+    ],
+    "logarithmic": [
+      118
+    ],
+    "logistic": [
+      132,
+      135,
+      136,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      155,
+      156,
+      157,
+      160,
+      161,
+      163,
+      181
+    ],
+    "logit": [
+      158
+    ],
+    "loglikelihood": [
+      163
+    ],
+    "logodds": [
+      158
+    ],
+    "look": [
+      9,
+      10,
+      129
+    ],
+    "loop": [
+      175
+    ],
+    "lose": [
+      190
+    ],
+    "loss": [
+      112,
+      172
+    ],
+    "low": [
+      40,
+      41,
+      203,
+      211,
+      215
+    ],
+    "lowercase": [
+      19
+    ],
+    "lowerdegree": [
+      126
+    ],
+    "lowest": [
+      40
+    ],
+    "lr": [
+      109,
+      111
+    ],
+    "ls": [
+      32
+    ],
+    "machine": [
+      2,
+      14,
+      21,
+      22,
+      39,
+      58,
+      60,
+      61,
+      112,
+      118,
+      132,
+      138,
+      145,
+      146,
+      166,
+      167,
+      168,
+      170,
+      171,
+      172,
+      173,
+      174,
+      179,
+      180,
+      181,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      194,
+      204,
+      208,
+      209,
+      210,
+      211,
+      217
+    ],
+    "made": [
+      12
+    ],
+    "main": [
+      64
+    ],
+    "make": [
+      2,
+      5,
+      14,
+      24,
+      61,
+      102,
+      103,
+      105,
+      114,
+      141,
+      143,
+      148,
+      151,
+      180,
+      210,
+      214
+    ],
+    "making": [
+      101,
+      144
+    ],
+    "male": [
+      183
+    ],
+    "malignant": [
+      154
+    ],
+    "mamdouh": [
+      166
+    ],
+    "manipulate": [
+      62,
+      64
+    ],
+    "manually": [
+      25
+    ],
+    "many": [
+      21,
+      170,
+      174,
+      176,
+      218,
+      219
+    ],
+    "mapping": [
+      150
+    ],
+    "maps": [
+      19,
+      150
+    ],
+    "market": [
+      184
+    ],
+    "marketers": [
+      193
+    ],
+    "marketing": [
+      193
+    ],
+    "marwa": [
+      0,
+      98,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166
+    ],
+    "mathematical": [
+      60,
+      168
+    ],
+    "matric": [
+      183
+    ],
+    "matrix": [
+      176,
+      177,
+      203
+    ],
+    "maximize": [
+      163
+    ],
+    "maximizes": [
+      188
+    ],
+    "may": [
+      12,
+      130,
+      177,
+      192,
+      197,
+      215,
+      217,
+      219
+    ],
+    "maybe": [
+      183
+    ],
+    "mean": [
+      24,
+      59,
+      89,
+      113,
+      157,
+      168,
+      183,
+      219
+    ],
+    "meaningful": [
+      192
+    ],
+    "means": [
+      31,
+      40,
+      41,
+      148,
+      177,
+      208,
+      218
+    ],
+    "measure": [
+      21,
+      169,
+      171,
+      172,
+      183,
+      188
+    ],
+    "measured": [
+      169,
+      170,
+      188
+    ],
+    "measurements": [
+      66,
+      194
+    ],
+    "measures": [
+      172
+    ],
+    "measuring": [
+      171,
+      209
+    ],
+    "medical": [
+      1,
+      144
+    ],
+    "medium": [
+      183
+    ],
+    "memberships": [
+      192,
+      198
+    ],
+    "memorizing": [
+      215
+    ],
+    "merely": [
+      219
+    ],
+    "metaparameters": [
+      204
+    ],
+    "method": [
+      6,
+      25,
+      146
+    ],
+    "metrics": [
+      143,
+      204
+    ],
+    "might": [
+      5,
+      102,
+      125,
+      126,
+      128,
+      139
+    ],
+    "miles": [
+      128,
+      129
+    ],
+    "minia": [
+      135
+    ],
+    "minima": [
+      120
+    ],
+    "minimiz": [
+      34
+    ],
+    "minimize": [
+      8,
+      39,
+      113
+    ],
+    "minimizes": [
+      32,
+      37
+    ],
+    "minimum": [
+      31,
+      37,
+      40,
+      41,
+      112
+    ],
+    "missing": [
+      59,
+      66,
+      67,
+      68,
+      69,
+      70
+    ],
+    "model": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      10,
+      11,
+      13,
+      14,
+      15,
+      18,
+      19,
+      21,
+      22,
+      26,
+      60,
+      103,
+      106,
+      108,
+      113,
+      114,
+      117,
+      118,
+      125,
+      130,
+      131,
+      136,
+      138,
+      140,
+      141,
+      142,
+      144,
+      147,
+      151,
+      155,
+      157,
+      168,
+      171,
+      185,
+      200,
+      201,
+      204,
+      206,
+      207,
+      208,
+      209,
+      211,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220
+    ],
+    "modeled": [
+      122
+    ],
+    "modeling": [
+      101
+    ],
+    "models": [
+      3,
+      8,
+      61,
+      104,
+      112,
+      117,
+      118,
+      143,
+      145,
+      180,
+      215,
+      216,
+      217,
+      218
+    ],
+    "modication": [
+      214
+    ],
+    "money": [
+      104
+    ],
+    "moves": [
+      190
+    ],
+    "mpg": [
+      128,
+      129,
+      131
+    ],
+    "mph": [
+      129
+    ],
+    "mse": [
+      24,
+      113,
+      114
+    ],
+    "msej": [
+      114
+    ],
+    "much": [
+      21,
+      104,
+      114
+    ],
+    "multilayer": [
+      181
+    ],
+    "multiple": [
+      106,
+      107,
+      108,
+      109,
+      111,
+      112,
+      113
+    ],
+    "multiplied": [
+      15
+    ],
+    "must": [
+      171,
+      177
+    ],
+    "mx": [
+      22
+    ],
+    "n": [
+      32,
+      108,
+      113,
+      122,
+      126,
+      151,
+      175
+    ],
+    "name": [
+      146
+    ],
+    "nan": [
+      66
+    ],
+    "natural": [
+      104
+    ],
+    "navigations": [
+      184
+    ],
+    "nd": [
+      219
+    ],
+    "nding": [
+      219
+    ],
+    "nearby": [
+      10
+    ],
+    "necessarily": [
+      157
+    ],
+    "need": [
+      9,
+      60,
+      64,
+      167,
+      185,
+      217
+    ],
+    "needed": [
+      217
+    ],
+    "needs": [
+      105
+    ],
+    "negative": [
+      21,
+      23,
+      105,
+      112,
+      151,
+      183
+    ],
+    "neighborhood": [
+      4
+    ],
+    "network": [
+      101
+    ],
+    "networks": [
+      104
+    ],
+    "neural": [
+      104
+    ],
+    "new": [
+      5,
+      9,
+      41,
+      60,
+      114,
+      126,
+      138,
+      141,
+      142,
+      148,
+      168,
+      198,
+      204,
+      209,
+      218
+    ],
+    "news": [
+      101,
+      105
+    ],
+    "next": [
+      102,
+      132
+    ],
+    "nice": [
+      133,
+      164
+    ],
+    "nlp": [
+      104
+    ],
+    "noise": [
+      194,
+      211
+    ],
+    "nominal": [
+      183
+    ],
+    "nonexposure": [
+      156
+    ],
+    "nonfraudulent": [
+      103
+    ],
+    "nonlinear": [
+      3,
+      122,
+      126,
+      131,
+      205,
+      207
+    ],
+    "nonlinearity": [
+      125
+    ],
+    "normalization": [
+      59,
+      89
+    ],
+    "notations": [
+      157
+    ],
+    "notice": [
+      125
+    ],
+    "noticed": [
+      12
+    ],
+    "nthdegree": [
+      122
+    ],
+    "nulled": [
+      35
+    ],
+    "number": [
+      3,
+      4,
+      5,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      66,
+      114,
+      194,
+      199,
+      218
+    ],
+    "numbers": [
+      177
+    ],
+    "numeric": [
+      3,
+      5,
+      107,
+      183
+    ],
+    "numerical": [
+      3,
+      37
+    ],
+    "nxn": [
+      108,
+      151
+    ],
+    "object": [
+      170
+    ],
+    "objective": [
+      8,
+      39,
+      138,
+      149,
+      218
+    ],
+    "objectives": [
+      64
+    ],
+    "objects": [
+      192,
+      203
+    ],
+    "observation": [
+      194
+    ],
+    "observations": [
+      60,
+      161,
+      167,
+      168,
+      198
+    ],
+    "observe": [
+      118
+    ],
+    "obtain": [
+      171,
+      211
+    ],
+    "occasional": [
+      186
+    ],
+    "occurring": [
+      152,
+      156,
+      157
+    ],
+    "occurs": [
+      211,
+      218
+    ],
+    "odds": [
+      156,
+      157,
+      158
+    ],
+    "offers": [
+      180
+    ],
+    "often": [
+      3,
+      139,
+      151,
+      171,
+      172,
+      194
+    ],
+    "one": [
+      1,
+      2,
+      7,
+      8,
+      10,
+      14,
+      21,
+      36,
+      66,
+      118,
+      138,
+      147,
+      149,
+      156,
+      160,
+      176,
+      195,
+      215,
+      218,
+      219
+    ],
+    "ones": [
+      105
+    ],
+    "oneunit": [
+      108,
+      156
+    ],
+    "online": [
+      102,
+      104
+    ],
+    "onto": [
+      64,
+      194,
+      195
+    ],
+    "operating": [
+      143
+    ],
+    "opposed": [
+      2
+    ],
+    "opposite": [
+      113
+    ],
+    "optimal": [
+      37,
+      117,
+      220
+    ],
+    "optimization": [
+      112,
+      117,
+      163,
+      204,
+      219
+    ],
+    "optimized": [
+      114
+    ],
+    "optimum": [
+      120
+    ],
+    "orange": [
+      120
+    ],
+    "order": [
+      123,
+      171,
+      182,
+      193,
+      195,
+      203,
+      218
+    ],
+    "ordered": [
+      183
+    ],
+    "ordinal": [
+      183
+    ],
+    "organize": [
+      185,
+      192
+    ],
+    "origin": [
+      35
+    ],
+    "oscillating": [
+      120
+    ],
+    "otherwise": [
+      151
+    ],
+    "outcome": [
+      146,
+      147,
+      156,
+      185,
+      197,
+      199
+    ],
+    "output": [
+      3,
+      15,
+      18,
+      19,
+      60,
+      104,
+      142,
+      150,
+      152,
+      168,
+      171,
+      185
+    ],
+    "outputs": [
+      155
+    ],
+    "overall": [
+      144
+    ],
+    "overfit": [
+      126
+    ],
+    "overfitting": [
+      127,
+      211,
+      212,
+      213,
+      220
+    ],
+    "overshoot": [
+      120
+    ],
+    "overt": [
+      211,
+      215,
+      217
+    ],
+    "overtraining": [
+      211,
+      212,
+      213
+    ],
+    "overtting": [
+      210
+    ],
+    "overview": [
+      137
+    ],
+    "p": [
+      157,
+      158,
+      169,
+      171,
+      172
+    ],
+    "pairs": [
+      26
+    ],
+    "paradims": [
+      184
+    ],
+    "parameter": [
+      36,
+      113,
+      114,
+      117
+    ],
+    "parameters": [
+      22,
+      112,
+      113,
+      117,
+      141,
+      218
+    ],
+    "park": [
+      40
+    ],
+    "part": [
+      203
+    ],
+    "partial": [
+      114
+    ],
+    "particular": [
+      66,
+      105,
+      157,
+      172
+    ],
+    "partitioning": [
+      59,
+      93,
+      94,
+      95,
+      96,
+      97
+    ],
+    "passing": [
+      35
+    ],
+    "past": [
+      102,
+      198
+    ],
+    "patient": [
+      157
+    ],
+    "pattern": [
+      12,
+      60,
+      167
+    ],
+    "patterns": [
+      101,
+      102,
+      148
+    ],
+    "per": [
+      13,
+      128,
+      129
+    ],
+    "perceptron": [
+      181
+    ],
+    "perfectly": [
+      206,
+      207
+    ],
+    "perform": [
+      118,
+      174,
+      208,
+      210,
+      217
+    ],
+    "performance": [
+      118,
+      143,
+      169,
+      171,
+      172,
+      180,
+      186,
+      194,
+      201,
+      204,
+      209
+    ],
+    "performed": [
+      62,
+      113
+    ],
+    "performs": [
+      172
+    ],
+    "photographs": [
+      177
+    ],
+    "phrase": [
+      102
+    ],
+    "pile": [
+      192
+    ],
+    "pixel": [
+      203
+    ],
+    "pixels": [
+      170,
+      177
+    ],
+    "place": [
+      39
+    ],
+    "placeholder": [
+      66
+    ],
+    "planning": [
+      188
+    ],
+    "plays": [
+      147,
+      180
+    ],
+    "plot": [
+      26,
+      36,
+      120
+    ],
+    "plots": [
+      35
+    ],
+    "plotting": [
+      36,
+      37,
+      130
+    ],
+    "point": [
+      8,
+      14,
+      21,
+      40,
+      41,
+      120,
+      140,
+      148,
+      151,
+      152
+    ],
+    "points": [
+      1,
+      22,
+      27,
+      28,
+      29,
+      30,
+      36,
+      129,
+      130,
+      131,
+      138,
+      140,
+      141,
+      142,
+      144,
+      148,
+      149,
+      176
+    ],
+    "polynomial": [
+      121,
+      122,
+      123,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131
+    ],
+    "polynomials": [
+      216
+    ],
+    "poor": [
+      126
+    ],
+    "popular": [
+      190
+    ],
+    "positive": [
+      23,
+      105,
+      149,
+      151,
+      152,
+      157,
+      183
+    ],
+    "possible": [
+      10,
+      40,
+      177,
+      183
+    ],
+    "postal": [
+      202
+    ],
+    "potential": [
+      101
+    ],
+    "potentially": [
+      103
+    ],
+    "powerful": [
+      6
+    ],
+    "practical": [
+      37
+    ],
+    "practice": [
+      219
+    ],
+    "precisely": [
+      21
+    ],
+    "precision": [
+      143
+    ],
+    "predefined": [
+      114,
+      118,
+      138,
+      151
+    ],
+    "predict": [
+      1,
+      3,
+      4,
+      9,
+      14,
+      18,
+      60,
+      102,
+      104,
+      107,
+      125,
+      138,
+      142,
+      147,
+      157,
+      168,
+      178,
+      185,
+      198,
+      199,
+      203,
+      204
+    ],
+    "predicted": [
+      8,
+      31,
+      113,
+      151
+    ],
+    "predicting": [
+      4,
+      104,
+      125,
+      128,
+      146
+    ],
+    "prediction": [
+      13,
+      14,
+      15,
+      22,
+      102,
+      142,
+      144,
+      179,
+      184,
+      197,
+      204
+    ],
+    "predictionclassification": [
+      206,
+      207
+    ],
+    "predictions": [
+      2,
+      5,
+      34,
+      103,
+      114,
+      141,
+      148,
+      151
+    ],
+    "predictive": [
+      2,
+      5,
+      141,
+      180,
+      185,
+      194
+    ],
+    "predictor": [
+      7,
+      8,
+      156,
+      185,
+      199
+    ],
+    "predictors": [
+      2,
+      185
+    ],
+    "predicts": [
+      14
+    ],
+    "preprocess": [
+      61
+    ],
+    "preprocessing": [
+      59,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      194,
+      200,
+      204
+    ],
+    "present": [
+      194,
+      217
+    ],
+    "previous": [
+      15,
+      120,
+      183
+    ],
+    "previously": [
+      208
+    ],
+    "price": [
+      4,
+      5,
+      6,
+      9,
+      12,
+      13,
+      14,
+      15,
+      18,
+      105,
+      111
+    ],
+    "prices": [
+      1,
+      4,
+      5,
+      10,
+      11
+    ],
+    "primarily": [
+      132
+    ],
+    "primary": [
+      147,
+      152
+    ],
+    "prior": [
+      101,
+      192
+    ],
+    "probabilistic": [
+      157
+    ],
+    "probabilities": [
+      147,
+      150,
+      152
+    ],
+    "probability": [
+      142,
+      146,
+      147,
+      149,
+      150,
+      151,
+      152,
+      157,
+      174
+    ],
+    "probably": [
+      12
+    ],
+    "problem": [
+      3,
+      4,
+      5,
+      9,
+      104,
+      105,
+      111,
+      128,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      154,
+      197,
+      219
+    ],
+    "problems": [
+      60,
+      132,
+      144,
+      178,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199
+    ],
+    "procedure": [
+      203
+    ],
+    "process": [
+      60,
+      64,
+      66,
+      114,
+      147,
+      168,
+      170,
+      173,
+      200,
+      201
+    ],
+    "processed": [
+      200,
+      204
+    ],
+    "processing": [
+      104
+    ],
+    "produces": [
+      171
+    ],
+    "producing": [
+      104
+    ],
+    "program": [
+      169
+    ],
+    "programs": [
+      193
+    ],
+    "projected": [
+      195
+    ],
+    "properly": [
+      119
+    ],
+    "properties": [
+      14,
+      174,
+      215
+    ],
+    "proportion": [
+      171
+    ],
+    "prostate": [
+      197
+    ],
+    "provided": [
+      148,
+      217
+    ],
+    "provides": [
+      102,
+      127
+    ],
+    "punishment": [
+      186
+    ],
+    "purchase": [
+      102
+    ],
+    "purchases": [
+      102
+    ],
+    "purchasing": [
+      102
+    ],
+    "purpose": [
+      152
+    ],
+    "py": [
+      151
+    ],
+    "pyx": [
+      155
+    ],
+    "q": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "quadratic": [
+      123,
+      126
+    ],
+    "qualitative": [
+      182,
+      183,
+      197
+    ],
+    "quality": [
+      9,
+      61,
+      144
+    ],
+    "quantifies": [
+      113,
+      156
+    ],
+    "quantitative": [
+      171,
+      182,
+      183,
+      197
+    ],
+    "quantitatively": [
+      170
+    ],
+    "question": [
+      16,
+      99,
+      100
+    ],
+    "quickly": [
+      117,
+      203
+    ],
+    "quiz": [
+      99,
+      100
+    ],
+    "radiation": [
+      60,
+      178
+    ],
+    "randomly": [
+      25
+    ],
+    "range": [
+      118,
+      124,
+      144,
+      152,
+      158
+    ],
+    "rapidly": [
+      40,
+      125
+    ],
+    "rate": [
+      9,
+      14,
+      24,
+      114,
+      117,
+      118,
+      120,
+      171,
+      172,
+      203
+    ],
+    "rates": [
+      118
+    ],
+    "rather": [
+      146,
+      216
+    ],
+    "ratio": [
+      21,
+      156,
+      157,
+      158
+    ],
+    "raw": [
+      62,
+      64,
+      204
+    ],
+    "real": [
+      1,
+      9,
+      172,
+      179
+    ],
+    "really": [
+      120
+    ],
+    "realnumber": [
+      158
+    ],
+    "realtime": [
+      103,
+      184
+    ],
+    "realworld": [
+      66,
+      128,
+      132
+    ],
+    "reasons": [
+      66
+    ],
+    "recall": [
+      143
+    ],
+    "receiver": [
+      143
+    ],
+    "recognition": [
+      60,
+      104,
+      144,
+      167,
+      179,
+      202,
+      203
+    ],
+    "recommendation": [
+      101,
+      102,
+      105
+    ],
+    "recommendations": [
+      102
+    ],
+    "recommender": [
+      1
+    ],
+    "recommending": [
+      105
+    ],
+    "recommends": [
+      101,
+      102
+    ],
+    "recording": [
+      129
+    ],
+    "recurrent": [
+      104
+    ],
+    "red": [
+      40,
+      41,
+      120
+    ],
+    "reduce": [
+      209,
+      214,
+      218
+    ],
+    "reduces": [
+      219
+    ],
+    "reduction": [
+      59,
+      63,
+      92,
+      184,
+      194,
+      195,
+      204
+    ],
+    "reductions": [
+      191,
+      194,
+      195
+    ],
+    "refer": [
+      172
+    ],
+    "referred": [
+      139
+    ],
+    "refers": [
+      157
+    ],
+    "regression": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      12,
+      18,
+      33,
+      39,
+      98,
+      104,
+      106,
+      107,
+      108,
+      109,
+      112,
+      113,
+      121,
+      122,
+      123,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      135,
+      136,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      155,
+      156,
+      157,
+      160,
+      161,
+      163,
+      170,
+      181,
+      184,
+      196,
+      197,
+      199,
+      216
+    ],
+    "regressionmodels": [
+      23
+    ],
+    "regressor": [
+      123
+    ],
+    "regularization": [
+      214
+    ],
+    "reinforcement": [
+      175,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190
+    ],
+    "related": [
+      187
+    ],
+    "relationship": [
+      2,
+      7,
+      23,
+      60,
+      106,
+      122,
+      125,
+      126,
+      128,
+      130,
+      131,
+      147,
+      156,
+      158,
+      167,
+      168,
+      199,
+      220
+    ],
+    "relationshipnature": [
+      60,
+      167
+    ],
+    "relationships": [
+      5,
+      122,
+      141,
+      192
+    ],
+    "relevant": [
+      4,
+      64,
+      194
+    ],
+    "rely": [
+      101,
+      102
+    ],
+    "remain": [
+      108
+    ],
+    "remove": [
+      194
+    ],
+    "renewable": [
+      179,
+      184
+    ],
+    "repeat": [
+      114
+    ],
+    "represent": [
+      139,
+      170,
+      177
+    ],
+    "representation": [
+      1,
+      18,
+      19,
+      107,
+      108,
+      136,
+      151,
+      161,
+      181
+    ],
+    "representational": [
+      218,
+      219
+    ],
+    "represented": [
+      3,
+      13,
+      151
+    ],
+    "representing": [
+      108
+    ],
+    "represents": [
+      108,
+      114,
+      150,
+      152
+    ],
+    "require": [
+      101,
+      102
+    ],
+    "required": [
+      187
+    ],
+    "requires": [
+      148
+    ],
+    "rescaling": [
+      59,
+      87,
+      88
+    ],
+    "respect": [
+      113,
+      114,
+      169
+    ],
+    "respectively": [
+      10,
+      22
+    ],
+    "response": [
+      60,
+      167,
+      185,
+      197,
+      199
+    ],
+    "resulting": [
+      203
+    ],
+    "results": [
+      118,
+      200,
+      204
+    ],
+    "retailer": [
+      102
+    ],
+    "retaining": [
+      64,
+      194
+    ],
+    "reveal": [
+      130
+    ],
+    "review": [
+      132
+    ],
+    "revision": [
+      59,
+      60
+    ],
+    "reward": [
+      186,
+      187,
+      188,
+      189,
+      190
+    ],
+    "right": [
+      18,
+      21,
+      118
+    ],
+    "rise": [
+      21
+    ],
+    "rl": [
+      186,
+      187,
+      188,
+      189
+    ],
+    "rnns": [
+      104
+    ],
+    "roadmap": [
+      204
+    ],
+    "robot": [
+      184
+    ],
+    "rocauc": [
+      143
+    ],
+    "role": [
+      147,
+      180
+    ],
+    "roles": [
+      174
+    ],
+    "room": [
+      12,
+      13
+    ],
+    "rooms": [
+      9,
+      10,
+      12,
+      13,
+      14,
+      15
+    ],
+    "row": [
+      176
+    ],
+    "rule": [
+      14,
+      114
+    ],
+    "run": [
+      21
+    ],
+    "said": [
+      12,
+      169
+    ],
+    "sales": [
+      125,
+      126
+    ],
+    "samle": [
+      160
+    ],
+    "samples": [
+      66,
+      212,
+      213
+    ],
+    "satisfy": [
+      22
+    ],
+    "saturates": [
+      120
+    ],
+    "saw": [
+      12
+    ],
+    "say": [
+      9,
+      125
+    ],
+    "says": [
+      15
+    ],
+    "scale": [
+      118
+    ],
+    "scaled": [
+      62,
+      64
+    ],
+    "scaling": [
+      59,
+      63,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      204
+    ],
+    "scatterplot": [
+      26
+    ],
+    "scenario": [
+      104
+    ],
+    "school": [
+      9
+    ],
+    "scope": [
+      175,
+      187
+    ],
+    "search": [
+      118
+    ],
+    "seconddegree": [
+      126
+    ],
+    "see": [
+      15,
+      66,
+      131
+    ],
+    "seem": [
+      125
+    ],
+    "seen": [
+      172
+    ],
+    "segmentation": [
+      184
+    ],
+    "select": [
+      25,
+      118,
+      216
+    ],
+    "selection": [
+      59,
+      204
+    ],
+    "selling": [
+      4,
+      5,
+      9,
+      105
+    ],
+    "sentence": [
+      102
+    ],
+    "sentences": [
+      102
+    ],
+    "sentiment": [
+      105,
+      144
+    ],
+    "separability": [
+      205,
+      206,
+      207
+    ],
+    "separable": [
+      205,
+      206,
+      207
+    ],
+    "separate": [
+      172
+    ],
+    "separated": [
+      206,
+      207
+    ],
+    "separately": [
+      209
+    ],
+    "separation": [
+      205
+    ],
+    "sequence": [
+      104
+    ],
+    "sequencetosequence": [
+      104
+    ],
+    "series": [
+      188,
+      190
+    ],
+    "serve": [
+      215
+    ],
+    "set": [
+      1,
+      19,
+      34,
+      113,
+      118,
+      147,
+      155,
+      172,
+      183,
+      185,
+      195,
+      201,
+      209,
+      211,
+      215,
+      216
+    ],
+    "sets": [
+      59,
+      93,
+      94,
+      95,
+      96,
+      97,
+      200,
+      204
+    ],
+    "setting": [
+      35
+    ],
+    "seven": [
+      10
+    ],
+    "several": [
+      138
+    ],
+    "shallow": [
+      181
+    ],
+    "share": [
+      192
+    ],
+    "shop": [
+      125
+    ],
+    "show": [
+      128
+    ],
+    "showed": [
+      131
+    ],
+    "shown": [
+      10,
+      35
+    ],
+    "shows": [
+      120
+    ],
+    "sigmoid": [
+      132,
+      147,
+      150,
+      152,
+      153
+    ],
+    "sign": [
+      123
+    ],
+    "signal": [
+      104,
+      187
+    ],
+    "signals": [
+      186
+    ],
+    "signicantly": [
+      219
+    ],
+    "similar": [
+      101,
+      174
+    ],
+    "similarity": [
+      192
+    ],
+    "simple": [
+      4,
+      5,
+      7,
+      10,
+      12,
+      35,
+      36,
+      106,
+      109,
+      122,
+      125,
+      130,
+      187
+    ],
+    "simply": [
+      66,
+      158,
+      174
+    ],
+    "simultaneously": [
+      218
+    ],
+    "since": [
+      172,
+      187
+    ],
+    "site": [
+      101,
+      104
+    ],
+    "situation": [
+      125
+    ],
+    "six": [
+      10
+    ],
+    "size": [
+      9,
+      14,
+      111,
+      114,
+      117,
+      124,
+      177,
+      183
+    ],
+    "slop": [
+      20,
+      43
+    ],
+    "slope": [
+      8,
+      21,
+      22,
+      29,
+      30,
+      35
+    ],
+    "slow": [
+      117
+    ],
+    "slowly": [
+      120
+    ],
+    "small": [
+      62,
+      120,
+      183,
+      210
+    ],
+    "smaller": [
+      64,
+      194
+    ],
+    "socalled": [
+      187
+    ],
+    "social": [
+      101
+    ],
+    "solar": [
+      60,
+      178
+    ],
+    "solution": [
+      10,
+      11,
+      37,
+      39,
+      117,
+      216
+    ],
+    "solutions": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "solve": [
+      112,
+      217
+    ],
+    "solved": [
+      170
+    ],
+    "sometimes": [
+      176,
+      192
+    ],
+    "somewhat": [
+      186
+    ],
+    "sorted": [
+      183,
+      203
+    ],
+    "sorting": [
+      203
+    ],
+    "sources": [
+      62
+    ],
+    "space": [
+      194,
+      215,
+      216,
+      217
+    ],
+    "spaces": [
+      66,
+      195
+    ],
+    "spam": [
+      139,
+      144,
+      179
+    ],
+    "specially": [
+      37
+    ],
+    "specic": [
+      171
+    ],
+    "species": [
+      218
+    ],
+    "specific": [
+      183
+    ],
+    "specifically": [
+      12,
+      16
+    ],
+    "specified": [
+      114
+    ],
+    "speech": [
+      104
+    ],
+    "speed": [
+      60,
+      128,
+      129,
+      130,
+      131,
+      176,
+      178,
+      197
+    ],
+    "speeds": [
+      129
+    ],
+    "spend": [
+      6,
+      104
+    ],
+    "spinal": [
+      60,
+      178
+    ],
+    "square": [
+      4,
+      5,
+      24,
+      31
+    ],
+    "squared": [
+      8,
+      33,
+      113
+    ],
+    "squares": [
+      32
+    ],
+    "standardization": [
+      59,
+      90
+    ],
+    "stands": [
+      19,
+      157
+    ],
+    "start": [
+      125,
+      130
+    ],
+    "starting": [
+      40,
+      41
+    ],
+    "state": [
+      187,
+      189,
+      190
+    ],
+    "statistical": [
+      146
+    ],
+    "steep": [
+      21
+    ],
+    "steepest": [
+      112
+    ],
+    "steeply": [
+      120
+    ],
+    "step": [
+      113,
+      114,
+      117,
+      200,
+      201
+    ],
+    "stepbystep": [
+      112
+    ],
+    "steps": [
+      62,
+      113,
+      120,
+      132
+    ],
+    "stock": [
+      6,
+      105
+    ],
+    "storage": [
+      194
+    ],
+    "store": [
+      104
+    ],
+    "straight": [
+      130
+    ],
+    "straightline": [
+      7
+    ],
+    "strength": [
+      156
+    ],
+    "string": [
+      183
+    ],
+    "strings": [
+      66
+    ],
+    "structure": [
+      174
+    ],
+    "structuring": [
+      192
+    ],
+    "struggle": [
+      215
+    ],
+    "study": [
+      175
+    ],
+    "subcategory": [
+      198
+    ],
+    "subgroups": [
+      192
+    ],
+    "subsequently": [
+      148
+    ],
+    "subspace": [
+      64,
+      194
+    ],
+    "success": [
+      144
+    ],
+    "successfailure": [
+      146
+    ],
+    "suciently": [
+      211
+    ],
+    "suggestion": [
+      101
+    ],
+    "suggests": [
+      26,
+      101,
+      152
+    ],
+    "suitable": [
+      125
+    ],
+    "sum": [
+      8
+    ],
+    "summarized": [
+      12
+    ],
+    "supervised": [
+      2,
+      18,
+      102,
+      103,
+      138,
+      148,
+      173,
+      175,
+      184,
+      185,
+      186,
+      187,
+      188,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203
+    ],
+    "supervision": [
+      102,
+      185
+    ],
+    "suppose": [
+      128
+    ],
+    "sure": [
+      61
+    ],
+    "survey": [
+      66
+    ],
+    "synthesis": [
+      174
+    ],
+    "system": [
+      101,
+      102,
+      103,
+      105,
+      170,
+      171,
+      172,
+      175,
+      186
+    ],
+    "systems": [
+      1,
+      204
+    ],
+    "table": [
+      10,
+      12,
+      66
+    ],
+    "take": [
+      132,
+      183
+    ],
+    "taken": [
+      120
+    ],
+    "takes": [
+      158,
+      183
+    ],
+    "taking": [
+      19,
+      104,
+      113
+    ],
+    "target": [
+      2,
+      5,
+      7,
+      8,
+      14,
+      60,
+      101,
+      102,
+      107,
+      138,
+      139,
+      147,
+      167,
+      175,
+      197
+    ],
+    "task": [
+      102,
+      104,
+      144,
+      170,
+      171,
+      203,
+      217
+    ],
+    "tasks": [
+      132,
+      169,
+      170,
+      171,
+      174,
+      217
+    ],
+    "teacher": [
+      185
+    ],
+    "technique": [
+      2,
+      62,
+      112,
+      146,
+      192
+    ],
+    "techniques": [
+      61,
+      101,
+      104,
+      127
+    ],
+    "tells": [
+      21
+    ],
+    "temp": [
+      176
+    ],
+    "temperature": [
+      125,
+      126,
+      177
+    ],
+    "tends": [
+      60,
+      130,
+      131,
+      168
+    ],
+    "term": [
+      108,
+      157
+    ],
+    "terms": [
+      170
+    ],
+    "test": [
+      172,
+      200,
+      201,
+      209,
+      210,
+      211,
+      215
+    ],
+    "testing": [
+      59,
+      93,
+      94,
+      95,
+      96,
+      97,
+      200,
+      201,
+      204
+    ],
+    "text": [
+      102,
+      104
+    ],
+    "thanks": [
+      57,
+      134,
+      165
+    ],
+    "therefore": [
+      61,
+      62,
+      172
+    ],
+    "things": [
+      12
+    ],
+    "think": [
+      12,
+      15,
+      157,
+      187
+    ],
+    "thinkingchallenge": [
+      27,
+      28,
+      29,
+      30
+    ],
+    "thirddegree": [
+      131
+    ],
+    "three": [
+      10
+    ],
+    "threedimensional": [
+      195
+    ],
+    "threshold": [
+      114,
+      151
+    ],
+    "time": [
+      6,
+      12
+    ],
+    "topic": [
+      101
+    ],
+    "topics": [
+      101
+    ],
+    "tradeoff": [
+      127
+    ],
+    "tradeoffs": [
+      143
+    ],
+    "trading": [
+      105
+    ],
+    "train": [
+      103,
+      118
+    ],
+    "trained": [
+      114,
+      140,
+      142,
+      208
+    ],
+    "training": [
+      5,
+      19,
+      34,
+      59,
+      93,
+      94,
+      95,
+      96,
+      97,
+      102,
+      112,
+      117,
+      118,
+      136,
+      140,
+      141,
+      148,
+      151,
+      172,
+      185,
+      200,
+      201,
+      204,
+      209,
+      210,
+      211,
+      214,
+      215,
+      217,
+      218,
+      219,
+      220
+    ],
+    "transactions": [
+      103
+    ],
+    "transform": [
+      62,
+      64,
+      152
+    ],
+    "transformers": [
+      104
+    ],
+    "transforming": [
+      152
+    ],
+    "transforms": [
+      147,
+      158
+    ],
+    "trend": [
+      131
+    ],
+    "trends": [
+      126
+    ],
+    "trialanderror": [
+      188
+    ],
+    "tries": [
+      19
+    ],
+    "true": [
+      217
+    ],
+    "truefalse": [
+      146
+    ],
+    "truth": [
+      188
+    ],
+    "try": [
+      14,
+      132,
+      199
+    ],
+    "trying": [
+      3,
+      118
+    ],
+    "tumor": [
+      154
+    ],
+    "tune": [
+      117
+    ],
+    "turning": [
+      104
+    ],
+    "two": [
+      7,
+      10,
+      12,
+      22,
+      106,
+      149,
+      183,
+      195,
+      210
+    ],
+    "type": [
+      122,
+      138,
+      146,
+      177,
+      183,
+      185,
+      186,
+      197
+    ],
+    "types": [
+      3,
+      23,
+      65,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      205
+    ],
+    "typically": [
+      3,
+      66,
+      104,
+      105,
+      112,
+      127,
+      141,
+      147,
+      170,
+      187,
+      209
+    ],
+    "unable": [
+      217
+    ],
+    "unchanged": [
+      28,
+      29
+    ],
+    "underfit": [
+      126
+    ],
+    "underfitting": [
+      211,
+      212,
+      213,
+      220
+    ],
+    "underlying": [
+      126
+    ],
+    "understand": [
+      60,
+      132,
+      156,
+      167,
+      168
+    ],
+    "understood": [
+      173,
+      198
+    ],
+    "undert": [
+      211
+    ],
+    "undertting": [
+      210,
+      211
+    ],
+    "unfortunately": [
+      187
+    ],
+    "unit": [
+      8,
+      21,
+      59,
+      91
+    ],
+    "units": [
+      21
+    ],
+    "university": [
+      135
+    ],
+    "unknowns": [
+      185
+    ],
+    "unlabeled": [
+      148
+    ],
+    "unlike": [
+      122
+    ],
+    "unlikely": [
+      105
+    ],
+    "unobserved": [
+      208
+    ],
+    "unordered": [
+      198
+    ],
+    "unseen": [
+      5,
+      138,
+      141,
+      201,
+      204,
+      208
+    ],
+    "unsupervised": [
+      101,
+      102,
+      173,
+      174,
+      184,
+      185,
+      186,
+      187,
+      188,
+      191,
+      192,
+      193,
+      194,
+      195
+    ],
+    "update": [
+      113,
+      114,
+      120
+    ],
+    "updates": [
+      113
+    ],
+    "updating": [
+      117
+    ],
+    "upon": [
+      132,
+      190
+    ],
+    "us": [
+      9,
+      13,
+      21,
+      61,
+      131,
+      192,
+      199,
+      202
+    ],
+    "use": [
+      5,
+      14,
+      24,
+      25,
+      104,
+      113,
+      114,
+      125,
+      127,
+      132,
+      158,
+      163,
+      188
+    ],
+    "used": [
+      2,
+      6,
+      12,
+      39,
+      62,
+      105,
+      112,
+      117,
+      132,
+      142,
+      144,
+      146,
+      156,
+      172,
+      186,
+      194,
+      203,
+      204
+    ],
+    "useful": [
+      61,
+      174,
+      186,
+      195
+    ],
+    "user": [
+      6,
+      101,
+      104,
+      105
+    ],
+    "users": [
+      101,
+      102
+    ],
+    "uses": [
+      62,
+      101,
+      102,
+      103,
+      150
+    ],
+    "using": [
+      45,
+      143,
+      148,
+      172,
+      201,
+      204,
+      212,
+      213
+    ],
+    "usually": [
+      19,
+      113,
+      170,
+      171,
+      172,
+      174
+    ],
+    "valid": [
+      150
+    ],
+    "validation": [
+      118,
+      204
+    ],
+    "value": [
+      3,
+      5,
+      6,
+      19,
+      21,
+      22,
+      35,
+      36,
+      37,
+      104,
+      108,
+      120,
+      150,
+      152,
+      183,
+      188,
+      209,
+      211
+    ],
+    "valued": [
+      18
+    ],
+    "values": [
+      3,
+      6,
+      8,
+      25,
+      31,
+      34,
+      60,
+      66,
+      113,
+      118,
+      142,
+      151,
+      158,
+      168,
+      170,
+      183,
+      198
+    ],
+    "variability": [
+      108
+    ],
+    "variable": [
+      1,
+      2,
+      3,
+      5,
+      7,
+      8,
+      18,
+      101,
+      102,
+      106,
+      107,
+      108,
+      122,
+      138,
+      139,
+      147,
+      151,
+      156,
+      175,
+      183,
+      197,
+      199
+    ],
+    "variables": [
+      2,
+      3,
+      5,
+      7,
+      106,
+      107,
+      108,
+      112,
+      122,
+      140,
+      147,
+      151,
+      175,
+      182,
+      183,
+      199
+    ],
+    "variety": [
+      215
+    ],
+    "various": [
+      4,
+      66,
+      105,
+      117,
+      129,
+      143
+    ],
+    "varying": [
+      218
+    ],
+    "vector": [
+      170,
+      177
+    ],
+    "vectors": [
+      155,
+      177
+    ],
+    "vertical": [
+      21
+    ],
+    "via": [
+      188,
+      195
+    ],
+    "video": [
+      6,
+      105
+    ],
+    "videos": [
+      105
+    ],
+    "visualization": [
+      131,
+      184
+    ],
+    "visualize": [
+      131,
+      195
+    ],
+    "visualizing": [
+      195
+    ],
+    "voice": [
+      104
+    ],
+    "volume": [
+      105
+    ],
+    "vs": [
+      109,
+      209,
+      210,
+      211,
+      212,
+      213
+    ],
+    "walk": [
+      187
+    ],
+    "want": [
+      9,
+      40,
+      107,
+      125,
+      128,
+      155,
+      157,
+      170,
+      174
+    ],
+    "watch": [
+      6,
+      105
+    ],
+    "way": [
+      147,
+      176,
+      215
+    ],
+    "ways": [
+      218
+    ],
+    "website": [
+      6
+    ],
+    "weight": [
+      13,
+      15,
+      16,
+      21,
+      22
+    ],
+    "weights": [
+      15,
+      25
+    ],
+    "well": [
+      3,
+      26,
+      61,
+      130,
+      131,
+      132,
+      172,
+      188,
+      208,
+      210,
+      211,
+      215
+    ],
+    "wellsuited": [
+      104,
+      146
+    ],
+    "weve": [
+      14
+    ],
+    "whenever": [
+      62
+    ],
+    "whether": [
+      105,
+      174,
+      211
+    ],
+    "whole": [
+      21
+    ],
+    "wide": [
+      144,
+      215
+    ],
+    "widely": [
+      6
+    ],
+    "widths": [
+      177
+    ],
+    "win": [
+      190
+    ],
+    "wind": [
+      60,
+      176,
+      177,
+      178,
+      197
+    ],
+    "within": [
+      152,
+      219
+    ],
+    "without": [
+      101,
+      192
+    ],
+    "wm": [
+      176
+    ],
+    "word": [
+      102,
+      183
+    ],
+    "words": [
+      62
+    ],
+    "work": [
+      125,
+      172
+    ],
+    "working": [
+      119,
+      194
+    ],
+    "world": [
+      1,
+      172
+    ],
+    "would": [
+      5,
+      12,
+      21,
+      27,
+      28,
+      29,
+      30,
+      104,
+      120,
+      130,
+      203
+    ],
+    "written": [
+      157
+    ],
+    "x": [
+      8,
+      19,
+      20,
+      22,
+      26,
+      27,
+      28,
+      29,
+      30,
+      32,
+      44,
+      107,
+      108,
+      115,
+      116,
+      122,
+      123,
+      124,
+      151,
+      155,
+      170,
+      177,
+      183
+    ],
+    "xed": [
+      175
+    ],
+    "xi": [
+      26,
+      44,
+      116
+    ],
+    "xlarge": [
+      183
+    ],
+    "xn": [
+      107,
+      151
+    ],
+    "xs": [
+      19
+    ],
+    "xy": [
+      22
+    ],
+    "yaxis": [
+      8
+    ],
+    "yesno": [
+      146
+    ],
+    "yi": [
+      26,
+      113
+    ],
+    "yields": [
+      118
+    ],
+    "yintercept": [
+      20,
+      21,
+      22,
+      35
+    ],
+    "youre": [
+      3,
+      126
+    ],
+    "youtube": [
+      105
+    ],
+    "ys": [
+      19
+    ],
+    "zero": [
+      21,
+      108,
+      113
+    ],
+    "zone": [
+      220
+    ]
+  }
+}
